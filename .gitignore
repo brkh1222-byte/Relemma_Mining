@@ -1,3 +1,14 @@
 .plans/private/
 .env
 .env.local
+private/
+.env*
+!.env.example
+node_modules/
+.next/
+contracts/out/
+contracts/cache/
+broadcast/
+contracts/broadcast/
+.DS_Store
+*.tsbuildinfo

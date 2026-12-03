@@ -1,0 +1,2175 @@
+{
+  "meta": {
+    "licenceNo": "XV-999001",
+    "requiredCm": 300000,
+    "amount": "1500000000000000000000000000",
+    "holes": [
+      {
+        "name": "DH-01",
+        "claimedCm": 52000
+      },
+      {
+        "name": "DH-02",
+        "claimedCm": 48000
+      },
+      {
+        "name": "DH-03",
+        "claimedCm": 55000
+      },
+      {
+        "name": "DH-04",
+        "claimedCm": 50000
+      },
+      {
+        "name": "DH-05",
+        "claimedCm": 49000
+      },
+      {
+        "name": "DH-06",
+        "claimedCm": 51000
+      }
+    ],
+    "batches": [
+      {
+        "batchNo": "B-01",
+        "holeId": 0,
+        "sampleFrom": 1,
+        "sampleTo": 82
+      },
+      {
+        "batchNo": "B-02",
+        "holeId": 1,
+        "sampleFrom": 83,
+        "sampleTo": 162
+      },
+      {
+        "batchNo": "B-03",
+        "holeId": 2,
+        "sampleFrom": 163,
+        "sampleTo": 247
+      },
+      {
+        "batchNo": "B-04",
+        "holeId": 3,
+        "sampleFrom": 248,
+        "sampleTo": 330
+      },
+      {
+        "batchNo": "B-05",
+        "holeId": 4,
+        "sampleFrom": 331,
+        "sampleTo": 410
+      },
+      {
+        "batchNo": "B-06",
+        "holeId": 5,
+        "sampleFrom": 411,
+        "sampleTo": 450
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "shift-DH-01-0001",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-01 өдөр",
+      "file": "/docs/shifts/DH-01-0001.csv",
+      "docHash": "0x55550a2b8defd424f6654d128192175870c726a77c991d50e51c3c241b51b5fa",
+      "args": {
+        "holeId": 0,
+        "date": 20260601,
+        "shiftNo": 1,
+        "fromCm": 0,
+        "toCm": 2400
+      }
+    },
+    {
+      "id": "shift-DH-01-0002",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-01 шөнө",
+      "file": "/docs/shifts/DH-01-0002.csv",
+      "docHash": "0xe4e0951599bced2e4bc7dd7c0fb965f36d925e472e5afb5865ff6039dff31315",
+      "args": {
+        "holeId": 0,
+        "date": 20260601,
+        "shiftNo": 2,
+        "fromCm": 2400,
+        "toCm": 5100
+      }
+    },
+    {
+      "id": "shift-DH-01-0003",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-02 өдөр",
+      "file": "/docs/shifts/DH-01-0003.csv",
+      "docHash": "0x0c107bde4b6fcbe3076a61b37289725b601dd6fcb1185779608bd3a134560afa",
+      "args": {
+        "holeId": 0,
+        "date": 20260602,
+        "shiftNo": 1,
+        "fromCm": 5100,
+        "toCm": 8500
+      }
+    },
+    {
+      "id": "shift-DH-01-0004",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-02 шөнө",
+      "file": "/docs/shifts/DH-01-0004.csv",
+      "docHash": "0x19607f3ad0825f590005ae6c657c29c64d7b35c58d8918afe9051fc4ad519352",
+      "args": {
+        "holeId": 0,
+        "date": 20260602,
+        "shiftNo": 2,
+        "fromCm": 8500,
+        "toCm": 11100
+      }
+    },
+    {
+      "id": "shift-DH-01-0005",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-03 өдөр",
+      "file": "/docs/shifts/DH-01-0005.csv",
+      "docHash": "0x5aafac8cbea929af5eeb2dcca42d516486474b2746f7162853cbe02ea6896d9e",
+      "args": {
+        "holeId": 0,
+        "date": 20260603,
+        "shiftNo": 1,
+        "fromCm": 11100,
+        "toCm": 13600
+      }
+    },
+    {
+      "id": "shift-DH-01-0006",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-03 шөнө",
+      "file": "/docs/shifts/DH-01-0006.csv",
+      "docHash": "0x50c634df36e901a73bd22117598f8b9fc8aa7396f5731059fe63619a69249b97",
+      "args": {
+        "holeId": 0,
+        "date": 20260603,
+        "shiftNo": 2,
+        "fromCm": 13600,
+        "toCm": 16000
+      }
+    },
+    {
+      "id": "shift-DH-01-0007",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-04 өдөр",
+      "file": "/docs/shifts/DH-01-0007.csv",
+      "docHash": "0x0c9cd19b45a1795950b98e0eccd1c7f1ddf0d8d7addd69936282f8a802370744",
+      "args": {
+        "holeId": 0,
+        "date": 20260604,
+        "shiftNo": 1,
+        "fromCm": 16000,
+        "toCm": 19100
+      }
+    },
+    {
+      "id": "shift-DH-01-0008",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-04 шөнө",
+      "file": "/docs/shifts/DH-01-0008.csv",
+      "docHash": "0xc8134d97feafd0f55370435432add24a3c797a60513ea9a8e56e6987f6e4f0d2",
+      "args": {
+        "holeId": 0,
+        "date": 20260604,
+        "shiftNo": 2,
+        "fromCm": 19100,
+        "toCm": 21900
+      }
+    },
+    {
+      "id": "shift-DH-01-0009",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-05 өдөр",
+      "file": "/docs/shifts/DH-01-0009.csv",
+      "docHash": "0x87065f723a668b7494c8da10eb4cf63ec9a296408364dc1cd22485d49e754b0f",
+      "args": {
+        "holeId": 0,
+        "date": 20260605,
+        "shiftNo": 1,
+        "fromCm": 21900,
+        "toCm": 25400
+      }
+    },
+    {
+      "id": "shift-DH-01-0010",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-05 шөнө",
+      "file": "/docs/shifts/DH-01-0010.csv",
+      "docHash": "0x49bd3dbbd207b074beeba9a99bbb3868eb20fe89f2590b541a9e1a6b388a8920",
+      "args": {
+        "holeId": 0,
+        "date": 20260605,
+        "shiftNo": 2,
+        "fromCm": 25400,
+        "toCm": 28400
+      }
+    },
+    {
+      "id": "shift-DH-01-0011",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-06 өдөр",
+      "file": "/docs/shifts/DH-01-0011.csv",
+      "docHash": "0x3ff404c4b50303fc6e755d9d59188258ab71ec2f01dc95369ab47606a1d22484",
+      "args": {
+        "holeId": 0,
+        "date": 20260606,
+        "shiftNo": 1,
+        "fromCm": 28400,
+        "toCm": 31100
+      }
+    },
+    {
+      "id": "shift-DH-01-0012",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-06 шөнө",
+      "file": "/docs/shifts/DH-01-0012.csv",
+      "docHash": "0x68020fb5db6f6b54ac684b6b131513c5add8ed52f282c54b7a02045978cfa82d",
+      "args": {
+        "holeId": 0,
+        "date": 20260606,
+        "shiftNo": 2,
+        "fromCm": 31100,
+        "toCm": 33900
+      }
+    },
+    {
+      "id": "shift-DH-01-0013",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-07 өдөр",
+      "file": "/docs/shifts/DH-01-0013.csv",
+      "docHash": "0x0beafdfc143167e5162af9fb087c810d660640549920f81321590aeea9374b5e",
+      "args": {
+        "holeId": 0,
+        "date": 20260607,
+        "shiftNo": 1,
+        "fromCm": 33900,
+        "toCm": 36700
+      }
+    },
+    {
+      "id": "shift-DH-01-0014",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-07 шөнө",
+      "file": "/docs/shifts/DH-01-0014.csv",
+      "docHash": "0x111965b83f6b45e16aafd2cd8683e94486c88d20f87039ed9ef4f7cba1045844",
+      "args": {
+        "holeId": 0,
+        "date": 20260607,
+        "shiftNo": 2,
+        "fromCm": 36700,
+        "toCm": 39400
+      }
+    },
+    {
+      "id": "shift-DH-01-0015",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-08 өдөр",
+      "file": "/docs/shifts/DH-01-0015.csv",
+      "docHash": "0x83aa7d93dc502eb0f860646edcb23045224dc6191f28c48bf258b3bc8e24811d",
+      "args": {
+        "holeId": 0,
+        "date": 20260608,
+        "shiftNo": 1,
+        "fromCm": 39400,
+        "toCm": 42700
+      }
+    },
+    {
+      "id": "shift-DH-01-0016",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-08 шөнө",
+      "file": "/docs/shifts/DH-01-0016.csv",
+      "docHash": "0x6bc9cb0fd70ef3bec73f5019a34ca3f44e8413032ef0720c631f8294370e34aa",
+      "args": {
+        "holeId": 0,
+        "date": 20260608,
+        "shiftNo": 2,
+        "fromCm": 42700,
+        "toCm": 46000
+      }
+    },
+    {
+      "id": "shift-DH-01-0017",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-09 өдөр",
+      "file": "/docs/shifts/DH-01-0017.csv",
+      "docHash": "0x77717a9f5206a89055e040fb00e4ade80aefb82720622be2d055fb03c65d061a",
+      "args": {
+        "holeId": 0,
+        "date": 20260609,
+        "shiftNo": 1,
+        "fromCm": 46000,
+        "toCm": 49400
+      }
+    },
+    {
+      "id": "shift-DH-01-0018",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-01 · ээлжийн тайлан · 2026-06-09 шөнө",
+      "file": "/docs/shifts/DH-01-0018.csv",
+      "docHash": "0x2e2e4cfa15bc69f5a5d6c91aea796ff7647c6f5d164f87ac18897406a8067d02",
+      "args": {
+        "holeId": 0,
+        "date": 20260609,
+        "shiftNo": 2,
+        "fromCm": 49400,
+        "toCm": 52000
+      }
+    },
+    {
+      "id": "shift-DH-02-0001",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-21 өдөр",
+      "file": "/docs/shifts/DH-02-0001.csv",
+      "docHash": "0x899e7a9262dee17e2a094247fc191d727e65a13c676317105ca262db20b9f886",
+      "args": {
+        "holeId": 1,
+        "date": 20260621,
+        "shiftNo": 1,
+        "fromCm": 0,
+        "toCm": 2800
+      }
+    },
+    {
+      "id": "shift-DH-02-0002",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-21 шөнө",
+      "file": "/docs/shifts/DH-02-0002.csv",
+      "docHash": "0x74031611b66a68e0f7ed919b76ca16f60c695bb55f97fac266b7dfa30135509a",
+      "args": {
+        "holeId": 1,
+        "date": 20260621,
+        "shiftNo": 2,
+        "fromCm": 2800,
+        "toCm": 6200
+      }
+    },
+    {
+      "id": "shift-DH-02-0003",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-22 өдөр",
+      "file": "/docs/shifts/DH-02-0003.csv",
+      "docHash": "0x7a582f9f9007913bbed7371411f3ea341cf09e288238d970e4841772a11282bd",
+      "args": {
+        "holeId": 1,
+        "date": 20260622,
+        "shiftNo": 1,
+        "fromCm": 6200,
+        "toCm": 8700
+      }
+    },
+    {
+      "id": "shift-DH-02-0004",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-22 шөнө",
+      "file": "/docs/shifts/DH-02-0004.csv",
+      "docHash": "0x952e4ead80d87b6fd27f9b27921d9d577ee616bdce20234982871a4f0d1817b8",
+      "args": {
+        "holeId": 1,
+        "date": 20260622,
+        "shiftNo": 2,
+        "fromCm": 8700,
+        "toCm": 11600
+      }
+    },
+    {
+      "id": "shift-DH-02-0005",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-23 өдөр",
+      "file": "/docs/shifts/DH-02-0005.csv",
+      "docHash": "0xc69bcdffdb39778cc9545a847f920ab145535fab94ed4f484c9b25b4bae262b8",
+      "args": {
+        "holeId": 1,
+        "date": 20260623,
+        "shiftNo": 1,
+        "fromCm": 11600,
+        "toCm": 15000
+      }
+    },
+    {
+      "id": "shift-DH-02-0006",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-23 шөнө",
+      "file": "/docs/shifts/DH-02-0006.csv",
+      "docHash": "0xebd413778a30825af095c9b241c837488eeef65c917600c0d86ad1318a48a0cf",
+      "args": {
+        "holeId": 1,
+        "date": 20260623,
+        "shiftNo": 2,
+        "fromCm": 15000,
+        "toCm": 18300
+      }
+    },
+    {
+      "id": "shift-DH-02-0007",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-24 өдөр",
+      "file": "/docs/shifts/DH-02-0007.csv",
+      "docHash": "0x9e0ae47d2f95aeecf4827d972758090ee62e6b7b5733661a5be507a262f4d775",
+      "args": {
+        "holeId": 1,
+        "date": 20260624,
+        "shiftNo": 1,
+        "fromCm": 18300,
+        "toCm": 21400
+      }
+    },
+    {
+      "id": "shift-DH-02-0008",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-24 шөнө",
+      "file": "/docs/shifts/DH-02-0008.csv",
+      "docHash": "0xcfa0186196bb4c9702c0dc9920651ca29500a20b3e5ab38d06100b1d9478e443",
+      "args": {
+        "holeId": 1,
+        "date": 20260624,
+        "shiftNo": 2,
+        "fromCm": 21400,
+        "toCm": 23800
+      }
+    },
+    {
+      "id": "shift-DH-02-0009",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-25 өдөр",
+      "file": "/docs/shifts/DH-02-0009.csv",
+      "docHash": "0xcf7c8b60d049566f2e774fbfeeb6f2b4a3411dcb87ceb47e29f3f637b5848d32",
+      "args": {
+        "holeId": 1,
+        "date": 20260625,
+        "shiftNo": 1,
+        "fromCm": 23800,
+        "toCm": 27100
+      }
+    },
+    {
+      "id": "shift-DH-02-0010",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-25 шөнө",
+      "file": "/docs/shifts/DH-02-0010.csv",
+      "docHash": "0x7ac7cc6872daf23443754ed94036cda905b2176da66ff6074a69c237ed5c4447",
+      "args": {
+        "holeId": 1,
+        "date": 20260625,
+        "shiftNo": 2,
+        "fromCm": 27100,
+        "toCm": 29600
+      }
+    },
+    {
+      "id": "shift-DH-02-0011",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-26 өдөр",
+      "file": "/docs/shifts/DH-02-0011.csv",
+      "docHash": "0x6f675d6b40428f25b5ba362312d46d3a5aae55187840bc8c044420393b570167",
+      "args": {
+        "holeId": 1,
+        "date": 20260626,
+        "shiftNo": 1,
+        "fromCm": 29600,
+        "toCm": 33200
+      }
+    },
+    {
+      "id": "shift-DH-02-0012",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-26 шөнө",
+      "file": "/docs/shifts/DH-02-0012.csv",
+      "docHash": "0xa65a1879782f66ffe8d24061a86a1e1d3708f7ed7618f58e6fd515b30a09b030",
+      "args": {
+        "holeId": 1,
+        "date": 20260626,
+        "shiftNo": 2,
+        "fromCm": 33200,
+        "toCm": 36600
+      }
+    },
+    {
+      "id": "shift-DH-02-0013",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-27 өдөр",
+      "file": "/docs/shifts/DH-02-0013.csv",
+      "docHash": "0x5393528f59647e92e48848163ab906206b2dd19e23f655b83cca389b66beeb06",
+      "args": {
+        "holeId": 1,
+        "date": 20260627,
+        "shiftNo": 1,
+        "fromCm": 36600,
+        "toCm": 39800
+      }
+    },
+    {
+      "id": "shift-DH-02-0014",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-27 шөнө",
+      "file": "/docs/shifts/DH-02-0014.csv",
+      "docHash": "0x38d50d69b9833261dc98bb706a2a3ef49dd7532b74eab6b1caadf0a526f52cf1",
+      "args": {
+        "holeId": 1,
+        "date": 20260627,
+        "shiftNo": 2,
+        "fromCm": 39800,
+        "toCm": 43200
+      }
+    },
+    {
+      "id": "shift-DH-02-0015",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-28 өдөр",
+      "file": "/docs/shifts/DH-02-0015.csv",
+      "docHash": "0x0bb16e4f559566c02ee1e4a281638bb79582e134f7c871d46b21fe7a1c9105b9",
+      "args": {
+        "holeId": 1,
+        "date": 20260628,
+        "shiftNo": 1,
+        "fromCm": 43200,
+        "toCm": 46500
+      }
+    },
+    {
+      "id": "shift-DH-02-0016",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-02 · ээлжийн тайлан · 2026-06-28 шөнө",
+      "file": "/docs/shifts/DH-02-0016.csv",
+      "docHash": "0x5fc038915b200db31cb45693f3ae6bb5e4e8b10182099a7d612786f8968c9bac",
+      "args": {
+        "holeId": 1,
+        "date": 20260628,
+        "shiftNo": 2,
+        "fromCm": 46500,
+        "toCm": 48000
+      }
+    },
+    {
+      "id": "shift-DH-03-0001",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-11 өдөр",
+      "file": "/docs/shifts/DH-03-0001.csv",
+      "docHash": "0x10958737041c4957a13074ed0ccb1c6b7c0673e0a7aa8c148208c243e8ecb48c",
+      "args": {
+        "holeId": 2,
+        "date": 20260711,
+        "shiftNo": 1,
+        "fromCm": 0,
+        "toCm": 2700
+      }
+    },
+    {
+      "id": "shift-DH-03-0002",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-11 шөнө",
+      "file": "/docs/shifts/DH-03-0002.csv",
+      "docHash": "0x3a4dbb7820356540365dcffe42ff82b72e4c4b29481fd5e52cd5c1b786aa724e",
+      "args": {
+        "holeId": 2,
+        "date": 20260711,
+        "shiftNo": 2,
+        "fromCm": 2700,
+        "toCm": 5400
+      }
+    },
+    {
+      "id": "shift-DH-03-0003",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-12 өдөр",
+      "file": "/docs/shifts/DH-03-0003.csv",
+      "docHash": "0x8bbb403de1f0b1150adeec482b62a435867256eecda779cd655a08f37adc69fa",
+      "args": {
+        "holeId": 2,
+        "date": 20260712,
+        "shiftNo": 1,
+        "fromCm": 5400,
+        "toCm": 8900
+      }
+    },
+    {
+      "id": "shift-DH-03-0004",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-12 шөнө",
+      "file": "/docs/shifts/DH-03-0004.csv",
+      "docHash": "0x64839935b70a95c99cc3fc5ffa9563cbca023b1a01eeadfd86e1952637c14e6a",
+      "args": {
+        "holeId": 2,
+        "date": 20260712,
+        "shiftNo": 2,
+        "fromCm": 8900,
+        "toCm": 11900
+      }
+    },
+    {
+      "id": "shift-DH-03-0005",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-13 өдөр",
+      "file": "/docs/shifts/DH-03-0005.csv",
+      "docHash": "0xf3551788dafb99864a38e3a0bd37707f9ba2aab922d36d8cb10c1f1932ea08c4",
+      "args": {
+        "holeId": 2,
+        "date": 20260713,
+        "shiftNo": 1,
+        "fromCm": 11900,
+        "toCm": 15100
+      }
+    },
+    {
+      "id": "shift-DH-03-0006",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-13 шөнө",
+      "file": "/docs/shifts/DH-03-0006.csv",
+      "docHash": "0x8b0a02c099b00c0d8be6b38df036e769473a07c9cc70464f4791c1c3d46b8ada",
+      "args": {
+        "holeId": 2,
+        "date": 20260713,
+        "shiftNo": 2,
+        "fromCm": 15100,
+        "toCm": 18500
+      }
+    },
+    {
+      "id": "shift-DH-03-0007",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-14 өдөр",
+      "file": "/docs/shifts/DH-03-0007.csv",
+      "docHash": "0xe956b5ad7971262d85d2ebd36f4e8907b1b2575b7c70034387cb7965039379c6",
+      "args": {
+        "holeId": 2,
+        "date": 20260714,
+        "shiftNo": 1,
+        "fromCm": 18500,
+        "toCm": 21300
+      }
+    },
+    {
+      "id": "shift-DH-03-0008",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-14 шөнө",
+      "file": "/docs/shifts/DH-03-0008.csv",
+      "docHash": "0x90fc52ab29b2b978b91a345c208a43103ede1db1c1427ce3f3289b2967d28e09",
+      "args": {
+        "holeId": 2,
+        "date": 20260714,
+        "shiftNo": 2,
+        "fromCm": 21300,
+        "toCm": 24200
+      }
+    },
+    {
+      "id": "shift-DH-03-0009",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-15 өдөр",
+      "file": "/docs/shifts/DH-03-0009.csv",
+      "docHash": "0x60891d3b6ad5e743ef7a008e314f42f75848e84fdd1a32134b1819719b93a2a6",
+      "args": {
+        "holeId": 2,
+        "date": 20260715,
+        "shiftNo": 1,
+        "fromCm": 24200,
+        "toCm": 27000
+      }
+    },
+    {
+      "id": "shift-DH-03-0010",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-15 шөнө",
+      "file": "/docs/shifts/DH-03-0010.csv",
+      "docHash": "0xcc8c61ae74e83a73099c27a1a5108f41d5c16d16b0c48403d7a2bcfffcb30a97",
+      "args": {
+        "holeId": 2,
+        "date": 20260715,
+        "shiftNo": 2,
+        "fromCm": 27000,
+        "toCm": 30300
+      }
+    },
+    {
+      "id": "shift-DH-03-0011",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-16 өдөр",
+      "file": "/docs/shifts/DH-03-0011.csv",
+      "docHash": "0xdf5f1ea4824a89f931e49e671c29d5ba09503389438609218faecf18fd98df85",
+      "args": {
+        "holeId": 2,
+        "date": 20260716,
+        "shiftNo": 1,
+        "fromCm": 30300,
+        "toCm": 32700
+      }
+    },
+    {
+      "id": "shift-DH-03-0012",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-16 шөнө",
+      "file": "/docs/shifts/DH-03-0012.csv",
+      "docHash": "0xeea31cbb55f659505efd5b5e5f6b5d0ad5976e7ebfa97a316a17f2b3ca2678be",
+      "args": {
+        "holeId": 2,
+        "date": 20260716,
+        "shiftNo": 2,
+        "fromCm": 32700,
+        "toCm": 35100
+      }
+    },
+    {
+      "id": "shift-DH-03-0013",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-17 өдөр",
+      "file": "/docs/shifts/DH-03-0013.csv",
+      "docHash": "0xec5b0b25d480f161b262e13c18f0038e9623111a2f1a820e41affb6989d502de",
+      "args": {
+        "holeId": 2,
+        "date": 20260717,
+        "shiftNo": 1,
+        "fromCm": 35100,
+        "toCm": 38000
+      }
+    },
+    {
+      "id": "shift-DH-03-0014",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-17 шөнө",
+      "file": "/docs/shifts/DH-03-0014.csv",
+      "docHash": "0x96375a0cb6faf13bc2fcd65bbd684bd304ac3262063e6a8ae11474149b031f91",
+      "args": {
+        "holeId": 2,
+        "date": 20260717,
+        "shiftNo": 2,
+        "fromCm": 38000,
+        "toCm": 41200
+      }
+    },
+    {
+      "id": "shift-DH-03-0015",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-18 өдөр",
+      "file": "/docs/shifts/DH-03-0015.csv",
+      "docHash": "0x751a2b45bfe73e1e56bd81f1c378a7bcd29a4e7f2555e0b8cb89c92b3156a6f8",
+      "args": {
+        "holeId": 2,
+        "date": 20260718,
+        "shiftNo": 1,
+        "fromCm": 41200,
+        "toCm": 44100
+      }
+    },
+    {
+      "id": "shift-DH-03-0016",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-18 шөнө",
+      "file": "/docs/shifts/DH-03-0016.csv",
+      "docHash": "0xf36ada8ba8ba5398f68497188b6d846a1452703a3466f2c307055ab609ffe97e",
+      "args": {
+        "holeId": 2,
+        "date": 20260718,
+        "shiftNo": 2,
+        "fromCm": 44100,
+        "toCm": 47100
+      }
+    },
+    {
+      "id": "shift-DH-03-0017",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-19 өдөр",
+      "file": "/docs/shifts/DH-03-0017.csv",
+      "docHash": "0xfa51b3178b87d874947b5c283db304874aecb43bd1aaf313d67e9e5b3b5d57b3",
+      "args": {
+        "holeId": 2,
+        "date": 20260719,
+        "shiftNo": 1,
+        "fromCm": 47100,
+        "toCm": 50400
+      }
+    },
+    {
+      "id": "shift-DH-03-0018",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-19 шөнө",
+      "file": "/docs/shifts/DH-03-0018.csv",
+      "docHash": "0xad807bbce1c86152f4c846fe0d1ce19f565ca98dedd3b26db2d3ac2050dbd1e9",
+      "args": {
+        "holeId": 2,
+        "date": 20260719,
+        "shiftNo": 2,
+        "fromCm": 50400,
+        "toCm": 53300
+      }
+    },
+    {
+      "id": "shift-DH-03-0019",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-03 · ээлжийн тайлан · 2026-07-20 өдөр",
+      "file": "/docs/shifts/DH-03-0019.csv",
+      "docHash": "0x0a755b5a89fcc898718ac755696bed82711ca77d73178084a13291cf673f67d8",
+      "args": {
+        "holeId": 2,
+        "date": 20260720,
+        "shiftNo": 1,
+        "fromCm": 53300,
+        "toCm": 55000
+      }
+    },
+    {
+      "id": "shift-DH-04-0001",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-07-31 өдөр",
+      "file": "/docs/shifts/DH-04-0001.csv",
+      "docHash": "0x40dbc99f169a45df79153104cd9db869ad7e9883a1b02b100cd807601a053204",
+      "args": {
+        "holeId": 3,
+        "date": 20260731,
+        "shiftNo": 1,
+        "fromCm": 0,
+        "toCm": 2800
+      }
+    },
+    {
+      "id": "shift-DH-04-0002",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-07-31 шөнө",
+      "file": "/docs/shifts/DH-04-0002.csv",
+      "docHash": "0x8cab5e8b43428650531e406505ff32c8436483fe252953918b87284456d9979a",
+      "args": {
+        "holeId": 3,
+        "date": 20260731,
+        "shiftNo": 2,
+        "fromCm": 2800,
+        "toCm": 6000
+      }
+    },
+    {
+      "id": "shift-DH-04-0003",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-01 өдөр",
+      "file": "/docs/shifts/DH-04-0003.csv",
+      "docHash": "0x521c595e94681604a3886d03446036a18a27c89c3c49337355ec94495b2ca5c2",
+      "args": {
+        "holeId": 3,
+        "date": 20260801,
+        "shiftNo": 1,
+        "fromCm": 6000,
+        "toCm": 9600
+      }
+    },
+    {
+      "id": "shift-DH-04-0004",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-01 шөнө",
+      "file": "/docs/shifts/DH-04-0004.csv",
+      "docHash": "0x56562451feeac8ec996bd70a9ce00577c98dfcb4fd1c1045c91f74b677dfb498",
+      "args": {
+        "holeId": 3,
+        "date": 20260801,
+        "shiftNo": 2,
+        "fromCm": 9600,
+        "toCm": 13100
+      }
+    },
+    {
+      "id": "shift-DH-04-0005",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-02 өдөр",
+      "file": "/docs/shifts/DH-04-0005.csv",
+      "docHash": "0x97bfd17f4b9cb18dd5c5c631e35c4465def3b9315846b39f319e706870b47732",
+      "args": {
+        "holeId": 3,
+        "date": 20260802,
+        "shiftNo": 1,
+        "fromCm": 13100,
+        "toCm": 16400
+      }
+    },
+    {
+      "id": "shift-DH-04-0006",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-02 шөнө",
+      "file": "/docs/shifts/DH-04-0006.csv",
+      "docHash": "0x4d7886fd369896836be0a5ed530fdd3485ce88d26c90d8b2a9b789afd04263b2",
+      "args": {
+        "holeId": 3,
+        "date": 20260802,
+        "shiftNo": 2,
+        "fromCm": 16400,
+        "toCm": 18800
+      }
+    },
+    {
+      "id": "shift-DH-04-0007",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-03 өдөр",
+      "file": "/docs/shifts/DH-04-0007.csv",
+      "docHash": "0x7a515020c719274abd1e125d4becfab4687f507e118a6578111bb1f274b1fe1d",
+      "args": {
+        "holeId": 3,
+        "date": 20260803,
+        "shiftNo": 1,
+        "fromCm": 18800,
+        "toCm": 22300
+      }
+    },
+    {
+      "id": "shift-DH-04-0008",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-03 шөнө",
+      "file": "/docs/shifts/DH-04-0008.csv",
+      "docHash": "0x90396b0d4107b8211700919e25b92d886975e93f093d2336564e6b33eedd3983",
+      "args": {
+        "holeId": 3,
+        "date": 20260803,
+        "shiftNo": 2,
+        "fromCm": 22300,
+        "toCm": 25900
+      }
+    },
+    {
+      "id": "shift-DH-04-0009",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-04 өдөр",
+      "file": "/docs/shifts/DH-04-0009.csv",
+      "docHash": "0x5770230e0ca7971fd2a14fdab9640d6180db020a21f58a4eeff797a8022d1e80",
+      "args": {
+        "holeId": 3,
+        "date": 20260804,
+        "shiftNo": 1,
+        "fromCm": 25900,
+        "toCm": 28700
+      }
+    },
+    {
+      "id": "shift-DH-04-0010",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-04 шөнө",
+      "file": "/docs/shifts/DH-04-0010.csv",
+      "docHash": "0xb3d440be1418f2b84b481d46b5efe545c7df64481543b88f523e1a8f9efc2114",
+      "args": {
+        "holeId": 3,
+        "date": 20260804,
+        "shiftNo": 2,
+        "fromCm": 28700,
+        "toCm": 32000
+      }
+    },
+    {
+      "id": "shift-DH-04-0011",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-05 өдөр",
+      "file": "/docs/shifts/DH-04-0011.csv",
+      "docHash": "0x4a786c56f13c0549a4855b5cf0f49df3d4411df4c0c88f41ae00e5d6701fb455",
+      "args": {
+        "holeId": 3,
+        "date": 20260805,
+        "shiftNo": 1,
+        "fromCm": 32000,
+        "toCm": 34800
+      }
+    },
+    {
+      "id": "shift-DH-04-0012",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-05 шөнө",
+      "file": "/docs/shifts/DH-04-0012.csv",
+      "docHash": "0x78cee10fe32d73d2c92d85c7484d308d13a6bee901d52b789f60487c97257b76",
+      "args": {
+        "holeId": 3,
+        "date": 20260805,
+        "shiftNo": 2,
+        "fromCm": 34800,
+        "toCm": 37800
+      }
+    },
+    {
+      "id": "shift-DH-04-0013",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-06 өдөр",
+      "file": "/docs/shifts/DH-04-0013.csv",
+      "docHash": "0xc73b620b9fd55fef3545c977903bc0d1ca70356d7cdc697e7c91850ac6882c3d",
+      "args": {
+        "holeId": 3,
+        "date": 20260806,
+        "shiftNo": 1,
+        "fromCm": 37800,
+        "toCm": 40500
+      }
+    },
+    {
+      "id": "shift-DH-04-0014",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-06 шөнө",
+      "file": "/docs/shifts/DH-04-0014.csv",
+      "docHash": "0x55d7691b6e72cd92ae0fc1407981757057c3e9c540d5ff4e06b506736e60b34f",
+      "args": {
+        "holeId": 3,
+        "date": 20260806,
+        "shiftNo": 2,
+        "fromCm": 40500,
+        "toCm": 44000
+      }
+    },
+    {
+      "id": "shift-DH-04-0015",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-07 өдөр",
+      "file": "/docs/shifts/DH-04-0015.csv",
+      "docHash": "0xca2c9dfd0689b896b55f5a862efaf5428d8fa8e62c81d7b401557bdda06a849d",
+      "args": {
+        "holeId": 3,
+        "date": 20260807,
+        "shiftNo": 1,
+        "fromCm": 44000,
+        "toCm": 46800
+      }
+    },
+    {
+      "id": "shift-DH-04-0016",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-07 шөнө",
+      "file": "/docs/shifts/DH-04-0016.csv",
+      "docHash": "0x6c29940f7d149fae1ff95c0d19c7f38612f35edd1dfdba11fd5e772038554db5",
+      "args": {
+        "holeId": 3,
+        "date": 20260807,
+        "shiftNo": 2,
+        "fromCm": 46800,
+        "toCm": 49600
+      }
+    },
+    {
+      "id": "shift-DH-04-0017",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-04 · ээлжийн тайлан · 2026-08-08 өдөр",
+      "file": "/docs/shifts/DH-04-0017.csv",
+      "docHash": "0x27a8ef7831734b44b6128145e58dbb381daa98d868c97d344bc6da315692b6bb",
+      "args": {
+        "holeId": 3,
+        "date": 20260808,
+        "shiftNo": 1,
+        "fromCm": 49600,
+        "toCm": 50000
+      }
+    },
+    {
+      "id": "shift-DH-05-0001",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-20 өдөр",
+      "file": "/docs/shifts/DH-05-0001.csv",
+      "docHash": "0xcd0a446e839a4840622d35c2b4b8792c78a3e2f889cb09c8f56d86c28cabd288",
+      "args": {
+        "holeId": 4,
+        "date": 20260820,
+        "shiftNo": 1,
+        "fromCm": 0,
+        "toCm": 3500
+      }
+    },
+    {
+      "id": "shift-DH-05-0002",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-20 шөнө",
+      "file": "/docs/shifts/DH-05-0002.csv",
+      "docHash": "0x9ba37f4e44052d881e23a4d25a97502e38ba0ca00262290272a2931c8ddd06de",
+      "args": {
+        "holeId": 4,
+        "date": 20260820,
+        "shiftNo": 2,
+        "fromCm": 3500,
+        "toCm": 7000
+      }
+    },
+    {
+      "id": "shift-DH-05-0003",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-21 өдөр",
+      "file": "/docs/shifts/DH-05-0003.csv",
+      "docHash": "0x3118560b7bae61d5c44d475913fcc7f79fc9489980418a9ab5239a72c796fda6",
+      "args": {
+        "holeId": 4,
+        "date": 20260821,
+        "shiftNo": 1,
+        "fromCm": 7000,
+        "toCm": 9800
+      }
+    },
+    {
+      "id": "shift-DH-05-0004",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-21 шөнө",
+      "file": "/docs/shifts/DH-05-0004.csv",
+      "docHash": "0xd9a860d0e9933ff6a58cda5a77c7c1e7ff080e88dd9db85d3f52870b8ff632dc",
+      "args": {
+        "holeId": 4,
+        "date": 20260821,
+        "shiftNo": 2,
+        "fromCm": 9800,
+        "toCm": 12800
+      }
+    },
+    {
+      "id": "shift-DH-05-0005",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-22 өдөр",
+      "file": "/docs/shifts/DH-05-0005.csv",
+      "docHash": "0x2ba6c2a6c43df64e8530c5e911aa917504d75d5c9de9c31c24628fc9ed5e00eb",
+      "args": {
+        "holeId": 4,
+        "date": 20260822,
+        "shiftNo": 1,
+        "fromCm": 12800,
+        "toCm": 16100
+      }
+    },
+    {
+      "id": "shift-DH-05-0006",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-22 шөнө",
+      "file": "/docs/shifts/DH-05-0006.csv",
+      "docHash": "0xb7a6e2832ec9bab09e93b11c5c2302c38b817120f0b177247dcb5cf02bf8212a",
+      "args": {
+        "holeId": 4,
+        "date": 20260822,
+        "shiftNo": 2,
+        "fromCm": 16100,
+        "toCm": 19200
+      }
+    },
+    {
+      "id": "shift-DH-05-0007",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-23 өдөр",
+      "file": "/docs/shifts/DH-05-0007.csv",
+      "docHash": "0xee31832c6960a767a2e1b2e5a10deb2f6143abc3fb05269aaacbf55c327c0bcf",
+      "args": {
+        "holeId": 4,
+        "date": 20260823,
+        "shiftNo": 1,
+        "fromCm": 19200,
+        "toCm": 22200
+      }
+    },
+    {
+      "id": "shift-DH-05-0008",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-23 шөнө",
+      "file": "/docs/shifts/DH-05-0008.csv",
+      "docHash": "0x57966c66754dbb78eaa5b7bcf764aa3a6d2ddb08fd6d9a406036c2ceb017dd37",
+      "args": {
+        "holeId": 4,
+        "date": 20260823,
+        "shiftNo": 2,
+        "fromCm": 22200,
+        "toCm": 24700
+      }
+    },
+    {
+      "id": "shift-DH-05-0009",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-24 өдөр",
+      "file": "/docs/shifts/DH-05-0009.csv",
+      "docHash": "0x9ea4ed8cf31d7775cffd96b121cb77053f83c096a54a9e9f5f757a863f4ff4df",
+      "args": {
+        "holeId": 4,
+        "date": 20260824,
+        "shiftNo": 1,
+        "fromCm": 24700,
+        "toCm": 28100
+      }
+    },
+    {
+      "id": "shift-DH-05-0010",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-24 шөнө",
+      "file": "/docs/shifts/DH-05-0010.csv",
+      "docHash": "0x32e0b8426af737e2f8219ebf479efe0737210264eb52f5232d794541ce3141ee",
+      "args": {
+        "holeId": 4,
+        "date": 20260824,
+        "shiftNo": 2,
+        "fromCm": 28100,
+        "toCm": 31100
+      }
+    },
+    {
+      "id": "shift-DH-05-0011",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-25 өдөр",
+      "file": "/docs/shifts/DH-05-0011.csv",
+      "docHash": "0x547a89f0421b0d1e5a79a7b6da7e76b3735c09b58c6dc72db6cd481b56277746",
+      "args": {
+        "holeId": 4,
+        "date": 20260825,
+        "shiftNo": 1,
+        "fromCm": 31100,
+        "toCm": 34000
+      }
+    },
+    {
+      "id": "shift-DH-05-0012",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-25 шөнө",
+      "file": "/docs/shifts/DH-05-0012.csv",
+      "docHash": "0x8ca05361b2af219f7da2b9431b01e963367f016468be9ab6b7d75786b0a43a60",
+      "args": {
+        "holeId": 4,
+        "date": 20260825,
+        "shiftNo": 2,
+        "fromCm": 34000,
+        "toCm": 37500
+      }
+    },
+    {
+      "id": "shift-DH-05-0013",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-26 өдөр",
+      "file": "/docs/shifts/DH-05-0013.csv",
+      "docHash": "0x7bd82862a0c091b0e5f7d7d29637574ccc7e44cdb7c26fb16a685a446aaa0d6a",
+      "args": {
+        "holeId": 4,
+        "date": 20260826,
+        "shiftNo": 1,
+        "fromCm": 37500,
+        "toCm": 41100
+      }
+    },
+    {
+      "id": "shift-DH-05-0014",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-26 шөнө",
+      "file": "/docs/shifts/DH-05-0014.csv",
+      "docHash": "0xa721c0e007be12eaf5af5a985a9b9e581f70e6c41ab816bb6ba439d8ea6a8f49",
+      "args": {
+        "holeId": 4,
+        "date": 20260826,
+        "shiftNo": 2,
+        "fromCm": 41100,
+        "toCm": 44600
+      }
+    },
+    {
+      "id": "shift-DH-05-0015",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-27 өдөр",
+      "file": "/docs/shifts/DH-05-0015.csv",
+      "docHash": "0x43f1a4a0867a80c7cba23122b9007e845247780ef9c3b8c249ddbc8cddfcf07c",
+      "args": {
+        "holeId": 4,
+        "date": 20260827,
+        "shiftNo": 1,
+        "fromCm": 44600,
+        "toCm": 47300
+      }
+    },
+    {
+      "id": "shift-DH-05-0016",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-05 · ээлжийн тайлан · 2026-08-27 шөнө",
+      "file": "/docs/shifts/DH-05-0016.csv",
+      "docHash": "0x71637e79132934e3b72353531ac2c85b5a6c41bda85de023926d46190b67b94b",
+      "args": {
+        "holeId": 4,
+        "date": 20260827,
+        "shiftNo": 2,
+        "fromCm": 47300,
+        "toCm": 49000
+      }
+    },
+    {
+      "id": "shift-DH-06-0001",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-09 өдөр",
+      "file": "/docs/shifts/DH-06-0001.csv",
+      "docHash": "0xbb30ae77b82ef8c8f2604d23de8dc7c95eb572ae1ae34f74fce8d0098a2be8b3",
+      "args": {
+        "holeId": 5,
+        "date": 20260909,
+        "shiftNo": 1,
+        "fromCm": 0,
+        "toCm": 2800
+      }
+    },
+    {
+      "id": "shift-DH-06-0002",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-09 шөнө",
+      "file": "/docs/shifts/DH-06-0002.csv",
+      "docHash": "0x8d86d4cfbd3f52b856c24a3ce72a61e580bd1d1ff5ebb182b89b1642dae39974",
+      "args": {
+        "holeId": 5,
+        "date": 20260909,
+        "shiftNo": 2,
+        "fromCm": 2800,
+        "toCm": 6400
+      }
+    },
+    {
+      "id": "shift-DH-06-0003",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-10 өдөр",
+      "file": "/docs/shifts/DH-06-0003.csv",
+      "docHash": "0xee2e42686c9d62e60cee4a64d85626e2ea7591766354e99914ee6e6944a833d9",
+      "args": {
+        "holeId": 5,
+        "date": 20260910,
+        "shiftNo": 1,
+        "fromCm": 6400,
+        "toCm": 9400
+      }
+    },
+    {
+      "id": "shift-DH-06-0004",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-10 шөнө",
+      "file": "/docs/shifts/DH-06-0004.csv",
+      "docHash": "0x5eafb26cd59ac8bffb4277b8cd57048542dcb5c91a93e252ec25de9e9ea31d64",
+      "args": {
+        "holeId": 5,
+        "date": 20260910,
+        "shiftNo": 2,
+        "fromCm": 9400,
+        "toCm": 12300
+      }
+    },
+    {
+      "id": "shift-DH-06-0005",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-11 өдөр",
+      "file": "/docs/shifts/DH-06-0005.csv",
+      "docHash": "0x7411d502c0e68a063a6aab4bcc5873cab507455201fa386d3944b85b19952149",
+      "args": {
+        "holeId": 5,
+        "date": 20260911,
+        "shiftNo": 1,
+        "fromCm": 12300,
+        "toCm": 15200
+      }
+    },
+    {
+      "id": "shift-DH-06-0006",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-11 шөнө",
+      "file": "/docs/shifts/DH-06-0006.csv",
+      "docHash": "0xf1f488b46882b19e9a46b24b443895f768a609c40569aeeb6c77cde7ec6c393e",
+      "args": {
+        "holeId": 5,
+        "date": 20260911,
+        "shiftNo": 2,
+        "fromCm": 15200,
+        "toCm": 17700
+      }
+    },
+    {
+      "id": "shift-DH-06-0007",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-12 өдөр",
+      "file": "/docs/shifts/DH-06-0007.csv",
+      "docHash": "0x10d55f665a1d52b6f05670ef7db1db225c7bf47ace5d6db50720dd90493d484d",
+      "args": {
+        "holeId": 5,
+        "date": 20260912,
+        "shiftNo": 1,
+        "fromCm": 17700,
+        "toCm": 20700
+      }
+    },
+    {
+      "id": "shift-DH-06-0008",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-12 шөнө",
+      "file": "/docs/shifts/DH-06-0008.csv",
+      "docHash": "0xa2dce1fd56186dc1a1e59428aa9bf64c631b757ccdc29cd7d175e08d2e092409",
+      "args": {
+        "holeId": 5,
+        "date": 20260912,
+        "shiftNo": 2,
+        "fromCm": 20700,
+        "toCm": 23800
+      }
+    },
+    {
+      "id": "shift-DH-06-0009",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-13 өдөр",
+      "file": "/docs/shifts/DH-06-0009.csv",
+      "docHash": "0xd56c710d57f3b4e37a1026b3451375b041b34b75701bd65f238fb2175c3b0fa3",
+      "args": {
+        "holeId": 5,
+        "date": 20260913,
+        "shiftNo": 1,
+        "fromCm": 23800,
+        "toCm": 27300
+      }
+    },
+    {
+      "id": "shift-DH-06-0010",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-13 шөнө",
+      "file": "/docs/shifts/DH-06-0010.csv",
+      "docHash": "0x91dfcf6049ed28a5e372c4cfc648667fa7440dffbf3b677c1c6b39cb76446b10",
+      "args": {
+        "holeId": 5,
+        "date": 20260913,
+        "shiftNo": 2,
+        "fromCm": 27300,
+        "toCm": 30000
+      }
+    },
+    {
+      "id": "shift-DH-06-0011",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-14 өдөр",
+      "file": "/docs/shifts/DH-06-0011.csv",
+      "docHash": "0x365ace0075fe68e6386f50b204d57101ad8190c36b4a0ae96d493eaf3ab34806",
+      "args": {
+        "holeId": 5,
+        "date": 20260914,
+        "shiftNo": 1,
+        "fromCm": 30000,
+        "toCm": 32900
+      }
+    },
+    {
+      "id": "shift-DH-06-0012",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "seed",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-14 шөнө",
+      "file": "/docs/shifts/DH-06-0012.csv",
+      "docHash": "0xba9d04742d909cc5b842b3a75871b8534ffa3bfbc36c85f04f29d29fb30799ab",
+      "args": {
+        "holeId": 5,
+        "date": 20260914,
+        "shiftNo": 2,
+        "fromCm": 32900,
+        "toCm": 33000
+      }
+    },
+    {
+      "id": "shift-DH-06-0013",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "live",
+      "group": "dh06-final-shifts",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-15 өдөр",
+      "file": "/docs/shifts/DH-06-0013.csv",
+      "docHash": "0xb5e9159d8ff8e3c24479ed625f5f7b265c25cf4d78ebd74b1129625da0a57dbd",
+      "args": {
+        "holeId": 5,
+        "date": 20260915,
+        "shiftNo": 1,
+        "fromCm": 33000,
+        "toCm": 36000
+      }
+    },
+    {
+      "id": "shift-DH-06-0014",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "live",
+      "group": "dh06-final-shifts",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-15 шөнө",
+      "file": "/docs/shifts/DH-06-0014.csv",
+      "docHash": "0x955d2bf176fb28db1ff20362bf210212ba6c75d39452db77084e9f9cc859d33e",
+      "args": {
+        "holeId": 5,
+        "date": 20260915,
+        "shiftNo": 2,
+        "fromCm": 36000,
+        "toCm": 39000
+      }
+    },
+    {
+      "id": "shift-DH-06-0015",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "live",
+      "group": "dh06-final-shifts",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-16 өдөр",
+      "file": "/docs/shifts/DH-06-0015.csv",
+      "docHash": "0xa1adaa3c612a82be163bb139b26873aefd05927f4c2f6335a3dc40892e48844a",
+      "args": {
+        "holeId": 5,
+        "date": 20260916,
+        "shiftNo": 1,
+        "fromCm": 39000,
+        "toCm": 42000
+      }
+    },
+    {
+      "id": "shift-DH-06-0016",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "live",
+      "group": "dh06-final-shifts",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-16 шөнө",
+      "file": "/docs/shifts/DH-06-0016.csv",
+      "docHash": "0x630a53b73422addcd2baef0bd1b25fa4ea65cf38cd665bffcdb8a63a1199ffc5",
+      "args": {
+        "holeId": 5,
+        "date": 20260916,
+        "shiftNo": 2,
+        "fromCm": 42000,
+        "toCm": 45000
+      }
+    },
+    {
+      "id": "shift-DH-06-0017",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "live",
+      "group": "dh06-final-shifts",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-17 өдөр",
+      "file": "/docs/shifts/DH-06-0017.csv",
+      "docHash": "0x84ea6020e47de42c392120fde27bcb900a4287a81d04fad4788c2a04a1fb2194",
+      "args": {
+        "holeId": 5,
+        "date": 20260917,
+        "shiftNo": 1,
+        "fromCm": 45000,
+        "toCm": 48000
+      }
+    },
+    {
+      "id": "shift-DH-06-0018",
+      "role": "contractor",
+      "action": "recordShifts",
+      "phase": "live",
+      "group": "dh06-final-shifts",
+      "title": "DH-06 · ээлжийн тайлан · 2026-09-17 шөнө",
+      "file": "/docs/shifts/DH-06-0018.csv",
+      "docHash": "0x509a206692b3b266e2cb947c88cbe739485deec1b3586a6d636fa8cab3205bd8",
+      "args": {
+        "holeId": 5,
+        "date": 20260917,
+        "shiftNo": 2,
+        "fromCm": 48000,
+        "toCm": 51000
+      }
+    },
+    {
+      "id": "dispatch-B-01",
+      "role": "geologist",
+      "action": "dispatchBatch",
+      "phase": "seed",
+      "title": "B-01 · дээж илгээсэн жагсаалт",
+      "file": "/docs/dispatch/B-01.csv",
+      "docHash": "0x90f355dee399981176aff1701ce937b3dfce2fde226fec45460eb2907a715aff",
+      "args": {
+        "batchNo": "B-01",
+        "holeId": 0,
+        "fromCm": 0,
+        "toCm": 52000,
+        "dispatched": 82,
+        "samplesRoot": "0x4e747f353099f96f12b4897405257a28ccdd72dae30156d764370908c4aae319"
+      }
+    },
+    {
+      "id": "dispatch-B-02",
+      "role": "geologist",
+      "action": "dispatchBatch",
+      "phase": "seed",
+      "title": "B-02 · дээж илгээсэн жагсаалт",
+      "file": "/docs/dispatch/B-02.csv",
+      "docHash": "0xa70747db465ea784d77a7c68aeb909bbd0d7b0a7015bb4513c35dda2e4415c8c",
+      "args": {
+        "batchNo": "B-02",
+        "holeId": 1,
+        "fromCm": 0,
+        "toCm": 48000,
+        "dispatched": 80,
+        "samplesRoot": "0x32b1396a7b5c4f3e743874141d081758f87cac6d2ed3001bb986cca0debf9765"
+      }
+    },
+    {
+      "id": "dispatch-B-03",
+      "role": "geologist",
+      "action": "dispatchBatch",
+      "phase": "seed",
+      "title": "B-03 · дээж илгээсэн жагсаалт",
+      "file": "/docs/dispatch/B-03.csv",
+      "docHash": "0x6a256ca1454e2e6fa3bb5cf714b54f3c6577bed5af15361ba5d4cc16215cee7d",
+      "args": {
+        "batchNo": "B-03",
+        "holeId": 2,
+        "fromCm": 0,
+        "toCm": 55000,
+        "dispatched": 85,
+        "samplesRoot": "0xc79491a23598dd6afc17d3bee766086d37057e4c8531d2715bff0fbdc0a2fd4d"
+      }
+    },
+    {
+      "id": "dispatch-B-04",
+      "role": "geologist",
+      "action": "dispatchBatch",
+      "phase": "seed",
+      "title": "B-04 · дээж илгээсэн жагсаалт",
+      "file": "/docs/dispatch/B-04.csv",
+      "docHash": "0x7f9469550c5237e32116aa38ace37eb52a7c271e87ca5acc0c147e941a044791",
+      "args": {
+        "batchNo": "B-04",
+        "holeId": 3,
+        "fromCm": 0,
+        "toCm": 50000,
+        "dispatched": 83,
+        "samplesRoot": "0xea4cf48b0fa8510c7142acde876a8105b39f92650e3f34c0574cf9567f645a77"
+      }
+    },
+    {
+      "id": "dispatch-B-05",
+      "role": "geologist",
+      "action": "dispatchBatch",
+      "phase": "seed",
+      "title": "B-05 · дээж илгээсэн жагсаалт",
+      "file": "/docs/dispatch/B-05.csv",
+      "docHash": "0xc7f04b50822adc97c7af0533dff17941230ceb2a306b3d9f33039f5f63feefae",
+      "args": {
+        "batchNo": "B-05",
+        "holeId": 4,
+        "fromCm": 0,
+        "toCm": 49000,
+        "dispatched": 80,
+        "samplesRoot": "0x6474fd9070579b4706e2c5f722ae18242fe0f01db4cd776984523a9bcdb20d28"
+      }
+    },
+    {
+      "id": "dispatch-B-06",
+      "role": "geologist",
+      "action": "dispatchBatch",
+      "phase": "seed",
+      "title": "B-06 · дээж илгээсэн жагсаалт",
+      "file": "/docs/dispatch/B-06.csv",
+      "docHash": "0x6dd92b047dfc1c10f114614c0b0b573a6b883581f075c00e13f30b305f94bef4",
+      "args": {
+        "batchNo": "B-06",
+        "holeId": 5,
+        "fromCm": 14000,
+        "toCm": 30000,
+        "dispatched": 40,
+        "samplesRoot": "0x9c148ff0d4643564ab223413fe6a7abcabdf0a5124b1017c6261c3df0bd855f4"
+      }
+    },
+    {
+      "id": "receipt-B-01",
+      "role": "lab",
+      "action": "receiveBatch",
+      "phase": "seed",
+      "title": "B-01 · дээж хүлээн авсан",
+      "file": "/docs/receipts/B-01.csv",
+      "docHash": "0x56196ff389ccd1cf57ae240367751517d10d2c9f137796590e2525594d7993b5",
+      "args": {
+        "batchId": 0,
+        "received": 82
+      }
+    },
+    {
+      "id": "receipt-B-02",
+      "role": "lab",
+      "action": "receiveBatch",
+      "phase": "seed",
+      "title": "B-02 · дээж хүлээн авсан",
+      "file": "/docs/receipts/B-02.csv",
+      "docHash": "0xa4913c974d545e286f219883d846e06e247df8f659a3712064de246f8a0eee7a",
+      "args": {
+        "batchId": 1,
+        "received": 80
+      }
+    },
+    {
+      "id": "receipt-B-03",
+      "role": "lab",
+      "action": "receiveBatch",
+      "phase": "seed",
+      "title": "B-03 · дээж хүлээн авсан",
+      "file": "/docs/receipts/B-03.csv",
+      "docHash": "0x573eb02f49ebce1948cab982b1078b0d50d54f1efd9a30a67a1a6286a6ee4f66",
+      "args": {
+        "batchId": 2,
+        "received": 85
+      }
+    },
+    {
+      "id": "receipt-B-04",
+      "role": "lab",
+      "action": "receiveBatch",
+      "phase": "seed",
+      "title": "B-04 · дээж хүлээн авсан",
+      "file": "/docs/receipts/B-04.csv",
+      "docHash": "0x9527354b338e0d33adb65324fdc645a7125e586c8ca8f969c05a6a7414b1d7b4",
+      "args": {
+        "batchId": 3,
+        "received": 83
+      }
+    },
+    {
+      "id": "receipt-B-05",
+      "role": "lab",
+      "action": "receiveBatch",
+      "phase": "seed",
+      "title": "B-05 · дээж хүлээн авсан",
+      "file": "/docs/receipts/B-05.csv",
+      "docHash": "0x03290be7d95588cea028ad9c0bc23437e4408e3b76a15a5318ba8cfd13c6a637",
+      "args": {
+        "batchId": 4,
+        "received": 80
+      }
+    },
+    {
+      "id": "receipt-B-06",
+      "role": "lab",
+      "action": "receiveBatch",
+      "phase": "seed",
+      "title": "B-06 · дээж хүлээн авсан",
+      "file": "/docs/receipts/B-06.csv",
+      "docHash": "0xfee0444570beb8e05100194d4794999b851edc3c006b3259156b7439bfbfbc41",
+      "args": {
+        "batchId": 5,
+        "received": 40
+      }
+    },
+    {
+      "id": "cert-B-01-v1",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "seed",
+      "title": "RL-2026-0001 v1 · шинжилгээний гэрчилгээ (B-01)",
+      "file": "/docs/certs/B-01-v1.pdf",
+      "docHash": "0x7ca863283a87256100651c744202280fc0afd58c00a447460ef85408b82cb2f9",
+      "args": {
+        "batchId": 0,
+        "version": 1,
+        "certNo": "RL-2026-0001",
+        "sampleCount": 82,
+        "resultsRoot": "0xe50ac9ce0d9e5b229421b2a093c4d9355f14a84bb553457441f870da80e358eb",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 0,
+        "qcPass": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "cert-B-02-v1",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "seed",
+      "title": "RL-2026-0002 v1 · шинжилгээний гэрчилгээ (B-02)",
+      "file": "/docs/certs/B-02-v1.pdf",
+      "docHash": "0x832c050cc2583e876985d32fb4297eac83f9175748bea91f645cf171be1bdd3e",
+      "args": {
+        "batchId": 1,
+        "version": 1,
+        "certNo": "RL-2026-0002",
+        "sampleCount": 80,
+        "resultsRoot": "0x5fac17795e41772df26117b1f3334fc8a3be6ea7deb9ebb913e535afa30362d3",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 0,
+        "qcPass": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "cert-B-03-v1",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "seed",
+      "title": "RL-2026-0003 v1 · шинжилгээний гэрчилгээ (B-03)",
+      "file": "/docs/certs/B-03-v1.pdf",
+      "docHash": "0x2af2e8576cdc4a4c3ddcc3b23dde5ab98c51abdc5171cc69e8cf4d80802da9af",
+      "args": {
+        "batchId": 2,
+        "version": 1,
+        "certNo": "RL-2026-0003",
+        "sampleCount": 85,
+        "resultsRoot": "0xa18b3a2d8d97ef8932e87fd1ca140396e91323f186eaac3643c0de8d998f7814",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 1,
+        "qcPass": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "cert-B-04-v1",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "seed",
+      "title": "RL-2026-0004 v1 · шинжилгээний гэрчилгээ (B-04)",
+      "file": "/docs/certs/B-04-v1.pdf",
+      "docHash": "0xb1b4d63a701638630b0d332533fc50afcdcdb8c2f96c53d5700675e0d8a1c084",
+      "args": {
+        "batchId": 3,
+        "version": 1,
+        "certNo": "RL-2026-0004",
+        "sampleCount": 83,
+        "resultsRoot": "0x6fa584d8c53e1638e9b58cb6cafe3a84dd3b8441868277b57d7c36ee575aec38",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 0,
+        "qcPass": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "cert-B-05-v1",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "seed",
+      "title": "RL-2026-0005 v1 · шинжилгээний гэрчилгээ (B-05)",
+      "file": "/docs/certs/B-05-v1.pdf",
+      "docHash": "0xa36225a9570240321e04144a16ca4bdef062e3fce970de17372ac5b37afbb6c0",
+      "args": {
+        "batchId": 4,
+        "version": 1,
+        "certNo": "RL-2026-0005",
+        "sampleCount": 80,
+        "resultsRoot": "0x6ef0590a1d615c292863920bd57961e84602fca549020dd278218bf6e1760556",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 0,
+        "qcPass": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "cert-B-03-v2",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "seed",
+      "title": "RL-2026-0003 v2 · шинжилгээний гэрчилгээ (B-03)",
+      "file": "/docs/certs/B-03-v2.pdf",
+      "docHash": "0x6aa825597c66c997d35a015d9c8ad67bf14253459637383b3d9b36fcbfd3a196",
+      "args": {
+        "batchId": 2,
+        "version": 2,
+        "certNo": "RL-2026-0003",
+        "sampleCount": 85,
+        "resultsRoot": "0x30999dae5beb3a0c74330627b38b7bfe46803dd009a901456df7adea0bd1f1bb",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 0,
+        "qcPass": true,
+        "reason": "CRM standard out of tolerance in v1; batch re-assayed; results for RLM-000187 and RLM-000188 changed"
+      }
+    },
+    {
+      "id": "cert-B-06-v1",
+      "role": "lab",
+      "action": "issueCertificate",
+      "phase": "live",
+      "title": "RL-2026-0006 v1 · шинжилгээний гэрчилгээ (B-06)",
+      "file": "/docs/certs/B-06-v1.pdf",
+      "docHash": "0x0caede413aa45c8daaf83bac1b234e8615cfc56a91a60292c4693e46ddaf8ac5",
+      "args": {
+        "batchId": 5,
+        "version": 1,
+        "certNo": "RL-2026-0006",
+        "sampleCount": 40,
+        "resultsRoot": "0xac567373b43669ac4ded72355c32e4d96f2ee372e89435bbdfb298b4c41fce1a",
+        "qcStandards": 4,
+        "qcBlanks": 2,
+        "qcDuplicates": 4,
+        "qcFailures": 0,
+        "qcPass": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "claim-DH-01",
+      "role": "geologist",
+      "action": "claimDepth",
+      "phase": "seed",
+      "title": "DH-01 · компанийн өрөмдлөгийн тайлан",
+      "file": "/docs/claims/DH-01.csv",
+      "docHash": "0x8bf75f591a61d38e75646ae007dd00d1c0a74d881f8b9adda24bca0fef972005",
+      "args": {
+        "holeId": 0,
+        "claimedCm": 52000
+      }
+    },
+    {
+      "id": "claim-DH-02",
+      "role": "geologist",
+      "action": "claimDepth",
+      "phase": "seed",
+      "title": "DH-02 · компанийн өрөмдлөгийн тайлан",
+      "file": "/docs/claims/DH-02.csv",
+      "docHash": "0xf2eb30a60db2d872ed6a2ef0a76c5a63a8c8243330f2234b83e51245c4835913",
+      "args": {
+        "holeId": 1,
+        "claimedCm": 48000
+      }
+    },
+    {
+      "id": "claim-DH-03",
+      "role": "geologist",
+      "action": "claimDepth",
+      "phase": "seed",
+      "title": "DH-03 · компанийн өрөмдлөгийн тайлан",
+      "file": "/docs/claims/DH-03.csv",
+      "docHash": "0xa3329c3466250c5135e208315918c58fc61e5176ee70129714eb32246458236f",
+      "args": {
+        "holeId": 2,
+        "claimedCm": 55000
+      }
+    },
+    {
+      "id": "claim-DH-04",
+      "role": "geologist",
+      "action": "claimDepth",
+      "phase": "seed",
+      "title": "DH-04 · компанийн өрөмдлөгийн тайлан",
+      "file": "/docs/claims/DH-04.csv",
+      "docHash": "0xaa366592c07a3f0bcb1953625a1cef762ac763d9c6b31af93603cf62c164da02",
+      "args": {
+        "holeId": 3,
+        "claimedCm": 50000
+      }
+    },
+    {
+      "id": "claim-DH-05",
+      "role": "geologist",
+      "action": "claimDepth",
+      "phase": "seed",
+      "title": "DH-05 · компанийн өрөмдлөгийн тайлан",
+      "file": "/docs/claims/DH-05.csv",
+      "docHash": "0x264b4539308cba2ced2cb3eaab76201e2f5072a22421941a3ceb0d2c1a74c0e9",
+      "args": {
+        "holeId": 4,
+        "claimedCm": 49000
+      }
+    },
+    {
+      "id": "claim-DH-06",
+      "role": "geologist",
+      "action": "claimDepth",
+      "phase": "seed",
+      "title": "DH-06 · компанийн өрөмдлөгийн тайлан",
+      "file": "/docs/claims/DH-06.csv",
+      "docHash": "0x27e7d98b75eb5a9811e62c2516f4f460cb06e593733c7d6d279dd8e305aee810",
+      "args": {
+        "holeId": 5,
+        "claimedCm": 51000
+      }
+    },
+    {
+      "id": "submission",
+      "role": "geologist",
+      "action": "submitForReview",
+      "phase": "seed",
+      "title": "Үе шат 1-ийг хянахаар илгээх захидал",
+      "file": "/docs/submission/milestone-1-letter.pdf",
+      "docHash": "0x966955f639c13ef3584b025e2a3fb39c680ad1ab030737a761276a5f5b5861a6",
+      "args": {}
+    },
+    {
+      "id": "acceptance",
+      "role": "qp",
+      "action": "acceptMilestone",
+      "phase": "live",
+      "title": "Бие даасан геологичийн хүлээн авах акт",
+      "file": "/docs/acts/acceptance-act.pdf",
+      "docHash": "0x7b745bbf98cb89cf13793b5d601b7a25a51b24c1698ec3ae354c9e6b52d77dd2",
+      "args": {}
+    }
+  ]
+}
