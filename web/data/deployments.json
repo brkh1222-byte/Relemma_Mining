@@ -1,0 +1,9 @@
+{
+  "local": {
+    "chain": "local",
+    "chainId": 31337,
+    "ledger": "0x20691812d01c878d31e9ca7b5f80061654374045",
+    "token": "0x849ecef5ef668326e3dac72ddeb6189f0e6e8186",
+    "deployBlock": 41
+  }
+}
