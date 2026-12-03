@@ -41,13 +41,49 @@ An investor funds an exploration company in tranches. Each tranche depends on wo
 
 ---
 
+## 2B. Research: the Mongolian context and other mining companies
+
+Researched on Thu 3 Dec from public web pages. Each fact is marked **[read]** (taken from the page itself), **[summary]** (from a search summary of the page; check the original before it goes on a slide), or **[not found]**.
+
+### The Mongolian example
+
+**A documented Mongolian case of falsified drilling or assay results: [not found].** The searches returned only different kinds of cases: an investor lawsuit over concealed delays at Oyu Tolgoi, the 2013 annulment of 106 licences in a corruption case, and a commodity trader's fraud loss in oil. None is about exploration data. **Do not present any of them as an example of our problem.** Bre-X stays as the international example, if one is wanted.
+
+The stronger Mongolian example is not a scandal. It is a duty every explorer already has:
+
+| Fact | Status |
+|---|---|
+| Under the Minerals Law, an exploration licence holder must spend at least a minimum amount per hectare on exploration each year (Article 33) and submit an annual exploration work report (Article 48). The state body checks that the minimum was spent (Article 49.5). A shortfall is a ground to revoke the licence (Article 56). | [summary] The primary text on legalinfo.mn could not be opened. **Berkh must read these four articles on legalinfo.mn, or ask a mining lawyer or mentor, before citing them.** |
+| A separate instruction governs how exploration plans and reports are submitted and how the minimum expenditure is checked and confirmed. | [summary] title only |
+| Mongolia has 2,875 valid mining and exploration licences, covering 7.65 million hectares, 4.9% of the territory (as of 31 Oct 2026). | [read] mrpam.gov.mn statistics box |
+| About 970 of the licences are exploration licences. | [summary] older, undated figure; check the newest MRPAM monthly report |
+| Privately funded geology and exploration spending: 262.9 billion MNT. | [read], but the period label on the page is unclear. Do not use without checking. |
+| An ADB report estimates that early-stage critical mineral projects in Mongolia need US$8–10 billion of foreign investment over 2025–2035, against about US$1 billion of foreign direct investment a year. | [summary] secondary news source; find the ADB report |
+| Staged, work-linked funding is used in Mongolia: for example, an earn-in and joint venture on a Mongolian copper project, finalised in 2024, followed by a drilling programme. | [summary] |
+
+**How to use it.** Every year, the holder of each exploration licence must show the regulator the same thing our investor asks for: what work was done, and what it cost. So the problem is not limited to a few investors. The regulator is a second user of the same ledger, with the licence itself at stake. One set of signed records serves the investor's tranche decision and the annual report to the regulator.
+
+### Implications for other mining companies
+
+| Who | What changes |
+|---|---|
+| Exploration company | Tranches arrive sooner, so the rig and crew do not stand idle. The annual report to the regulator comes from records that are already signed. A verified work history raises what the licence is worth in a sale, joint venture or earn-in. |
+| Investor, bank, earn-in partner | Checks one screen instead of reconciling files for weeks. Does not pay for unverified work. |
+| Drilling contractor | Signed metres are the basis of the invoice. Fewer disputes about metres; faster payment. |
+| Laboratory | One valid version of each certificate. No argument about which file was sent. |
+| Independent geologist (competent person) | Signs a defined state of the data, not a folder of emails. Less personal risk. |
+| Regulator | Receives exploration reports that can be checked against the signed records of the driller and the lab. |
+| Mining RWA platforms such as Global MPC | Get a verified data source to anchor and to report to token holders, and an on-chain condition a token contract can read. |
+
+---
+
 ## 3. Decisions already made (do not reopen)
 
 | Topic | Decision |
 |---|---|
 | Builder | One developer with an AI coding agent. |
 | Stack | Solidity + Foundry. Next.js (App Router, TypeScript), Tailwind, viem. |
-| Chain | Public EVM testnet (default Base Sepolia) **plus** an identical local Anvil chain as fallback. Chain is chosen by config. |
+| Chain | Public EVM testnet **plus** an identical local Anvil chain as fallback. Chain is chosen by config. **Default changed on 3 Dec to opBNB testnet** (second choice BNB Smart Chain testnet), because the sponsor builds on BNB Chain. Use viem's built-in chain definitions (`opBNBTestnet`, `bscTestnet`) and check the RPC, explorer and faucet in phase 0. If testnet BNB cannot be obtained within 30 minutes, use Base Sepolia and say on slide 6 that the contracts run on any EVM chain, including BNB Chain. Wherever this plan says "Base Sepolia", read "the chosen testnet". |
 | Signing on stage | In-app role switcher. Five demo keys. Every action is a real on-chain transaction signed by that role's key. No wallet popups. |
 | Key custody | Keys live in server env vars. The browser calls a server route; the server signs. |
 | Demo data | Pre-seeded by script. Three discrepancies are staged. The fixes happen live. |
@@ -76,17 +112,20 @@ An investor funds an exploration company in tranches. Each tranche depends on wo
 - Role workspace: inbox of documents waiting for signature, sign-and-record button.
 - Certificate version history (v1 superseded, v2 valid, reason, who, when).
 - Deployed on testnet with explorer links, and running locally on Anvil.
+- "Try to cheat" attempts (section 10.9).
 
-**P1: build if P0 is done by Thu midnight.**
+**P1: build if P0 is done by Thu midnight. In this order.**
 
-- Verify button and drop zone (re-hash a file, compare with chain).
-- Impact counters.
-- Ledger timeline with the EPCIS view.
-- Sample lookup (sample ID → hole, interval, batch, valid certificate version, result).
-- Contract verified on the block explorer.
+1. Judge's phone page with QR (section 10.10).
+2. Verified work record: public page, then the token (sections 7.4 and 10.11).
+3. Verify button and drop zone (re-hash a file, compare with chain).
+4. Impact counters.
+5. Contract verified on the block explorer.
 
 **P2: only if everything above is finished and rehearsed.**
 
+- Ledger timeline with the EPCIS view.
+- Sample lookup (sample ID → hole, interval, batch, valid certificate version, result).
 - Manual entry form for a new shift record.
 - PIN gate on the deployed URL.
 - Mongolian acceptance act PDF with an embedded Cyrillic font.
@@ -99,7 +138,7 @@ An investor funds an exploration company in tranches. Each tranche depends on wo
 
 Everything is fictional and labelled as such in the UI (`ЖИШЭЭ ӨГӨГДӨЛ` badge).
 
-**Licence:** `XV-999001` (fictional). **Milestone 1** conditions: at least 3,000 m drilled, all dispatched samples received and assayed, every certificate valid and QC-passed, acceptance act signed. **Tranche 2:** 1,500,000,000 mMNT.
+**Commodity:** gold. Assay results are `Au g/t` only. **Licence:** `XV-999001` (fictional). **Milestone 1** conditions: at least 3,000 m drilled, all dispatched samples received and assayed, every certificate valid and QC-passed, acceptance act signed. **Tranche 2:** 1,500,000,000 mMNT.
 
 | Hole | Depth claimed by company (m) | Contractor-signed at start (m) | Samples | Batch |
 |---|---|---|---|---|
@@ -306,6 +345,18 @@ function journalLength() external view returns (uint256);
 10. After `Funded`, every record-writing function reverts.
 11. **Full scenario test:** replay the demo dataset totals (start state, then the two live fixes, acceptance, funding) and assert the condition struct after each step. This test is the contract's definition of done.
 
+12. **Cheat attempts:** each of the five attempts in section 10.9 reverts with the listed error from the seeded start state.
+
+### 7.4 Verified work record token (P1)
+
+Build the public page (section 10.11) first. Add the token only after the page works.
+
+- `WorkRecord.sol`: an OpenZeppelin ERC-721, name `Relemma Verified Work Record`, symbol `RWR`. Only the ledger can mint. Transfers revert (`NonTransferable()`): the record belongs to the licence, not to a wallet that can sell it separately.
+- In `approveFunding()`, after the transfer, the ledger mints token ID `1` to `company` and stores `recordStateHash = keccak256(abi.encode(licenceNo, revision, totalSignedCm, samplesCertified, batches.length, acceptanceDocHash))`.
+- `tokenURI` returns the public page URL (`<app url>/record`). Set the base URL in the constructor.
+- Add one test: the token exists only after funding, its owner is the company, and a transfer reverts.
+- On the closing slide, say what this is and is not: a verifiable record of completed work, bound to the licence. It is not a share in the licence and not a security.
+
 ---
 
 ## 8. Data, documents and the manifest
@@ -510,6 +561,47 @@ To avoid `eth_getLogs`, derive the discrepancy count from state: holes where the
 
 A search box on the decision desk. Enter `RLM-000187`. Show: hole and interval, batch, dispatch and receipt records, the valid certificate version, the result values from the valid results CSV, and a Merkle proof check of that row against the on-chain `resultsRoot` (verified in the browser with the saved tree). For `RLM-000187` also show that v1 held a different value.
 
+### 10.9 "Try to cheat" attempts (P0)
+
+A collapsed panel at the bottom of `/workspace`, titled `Дүрэм зөрчих оролдлого`. Each role sees its own attempts. A button runs the call and shows the contract's refusal in a red banner: `Ухаалаг гэрээ татгалзлаа: <reason>`.
+
+| Role | Button | Call | Contract error | Message shown |
+|---|---|---|---|---|
+| geologist (company) | Өрөмдсөн метрийг өөрөө бүртгэх | `recordShifts` for DH-06, 330–510 m | `NotRole` | Метрийг зөвхөн өрөмдлөгийн гүйцэтгэгч өөрийн гарын үсгээр бүртгэнэ. |
+| geologist (company) | Өрөмдөөгүй гүнээс дээж илгээх | `dispatchBatch` for DH-06, 400–450 m | `SamplesBeyondSignedDepth` | Гүйцэтгэгчийн баталгаажуулсан гүнээс (330 м) цааших дээжийг бүртгэхгүй. |
+| contractor | Нэг интервалыг хоёр удаа тайлагнах | `recordShifts` for DH-01, 490–520 m | `NotContiguous` | Энэ интервал аль хэдийн бүртгэгдсэн. Метрийг давхар тоолохгүй. |
+| lab | Гэрчилгээг шалтгаангүйгээр солих | `issueCertificate` for B-01 with an empty reason | `ReasonRequired` | Засвар бүр шалтгаантай байх ёстой. Хуучин хувилбар устахгүй. |
+| qp | Нөхцөл биелээгүй байхад акт батлах | `acceptMilestone` | `ConditionsNotMet` | Өгөгдлийн нөхцөл биелээгүй тул акт батлах боломжгүй. |
+
+Implementation:
+
+- New route `POST /api/attempt { role, attempt }`. It uses viem `simulateContract` with that role's account against the real deployed contract. This is an `eth_call`: no transaction, no gas, instant, and the refusal comes from the contract itself. Decode the custom error and return its name.
+- Attempts are a fixed whitelist in `lib/attempts.ts`, with hard-coded arguments.
+- If an attempt unexpectedly succeeds in simulation (for example the "sign early" attempt after the conditions are met), show a neutral message: `Одоо энэ үйлдэл зөвшөөрөгдөнө` and send nothing.
+- Under the banner, show one line: `Энэ шалгалтыг ухаалаг гэрээ хийсэн (eth_call) · <contract address>`.
+
+On stage, use two: the company dispatching samples from undrilled core, and the independent geologist signing early.
+
+### 10.10 Judge's phone page (P1)
+
+- Route `/decide?k=<DEMO_TOKEN>`. Mobile layout, one card. This is the only page that must work on a phone.
+- Content: `Та хөрөнгө оруулагч` · licence and tranche amount · the five conditions as five ticks · one large button `Санхүүжилт олгохыг зөвшөөрөх`. The button is enabled only when the status is `ReadyToFund`; before that it shows `Нөхцөл бүрдээгүй байна`.
+- The tap calls `/api/tx` as the investor. The server checks `k` against the `DEMO_TOKEN` env var. After success: `Таны гарын үсгээр ₮1,500,000,000 шилжлээ` and the transaction link.
+- The decision desk on the main screen shows a `QR` button that opens a large QR code for this URL. The main screen updates through its normal 2-second poll.
+- **Fallback:** if the judge's phone has no signal, or we are on the local chain, the presenter clicks approve. Decide before the pitch which judge to ask, and ask them at the start of the demo to have their camera ready.
+
+### 10.11 Verified work record page (P1)
+
+- Route `/record`. Public, read-only, no role bar. This is what a party outside the deal sees: the next investor, a bank, or the regulator.
+- Before funding: `Үе шат 1 баталгаажаагүй байна`.
+- After funding, a certificate-style page:
+  - `Баталгаажсан хайгуулын ажлын бүртгэл` · `Тусгай зөвшөөрөл XV-999001 · Үе шат 1`
+  - Totals: 6 holes · 3,050 m · 450 samples · 6 batches · 7 certificate versions (1 superseded).
+  - Signers: each role, its address, and how many records it signed.
+  - Per hole: depth, shift count, sample count, valid certificate, with document links and Verify buttons.
+  - Footer: record state hash, token ID, contract address, explorer link, funded time.
+- All values come from the same contract views. No new contract reads are needed.
+
 ---
 
 ## 11. Acceptance walkthrough (the definition of done)
@@ -521,12 +613,17 @@ The build is done when this runs without a reload, on testnet and on local Anvil
 | 0 | n/a | `pnpm demo:reset` finishes. | Seed assertions pass. |
 | 1 | investor | Open `/`. | Status `Шалгаж байна · зөрүүтэй`. Rows 1, 3, 4, 5 not met; row 2 met. Two open discrepancies and one correction notice. Approve disabled, with reasons. |
 | 2 | investor | Expand row 4, open B-03 versions. | v2 valid with reason; v1 superseded and still openable. |
+| 2a | geologist | `/workspace`: attempt to dispatch samples from 400–450 m of DH-06. | Red banner: the contract refuses. Nothing changes on-chain. |
+| 2b | qp | `/workspace`: attempt to sign the act now. | Red banner: conditions not met. |
 | 3 | contractor | `/workspace`: sign the six DH-06 shift reports. | One transaction. Card moves to recorded. |
 | 4 | lab | `/workspace`: issue the B-06 certificate. | One transaction. |
 | 5 | investor | Back to `/`. | Rows 1–4 met: `3,050 / 3,000 м`, `450 / 450`, `6 / 6`. No open discrepancies. Status `Акт хүлээж байна`. Approve still disabled: `Акт баталгаажаагүй`. |
 | 6 | qp | `/workspace`: sign the acceptance act. | One transaction. Status `Санхүүжилт олгоход бэлэн`. |
-| 7 | investor | Click approve, confirm. | One transaction. Status `Санхүүжилт олгосон`. 1,500,000,000 mMNT moved from escrow to the company. Explorer link opens the transaction. |
-| 8 (P1) | anyone | Drop the tampered certificate on `/verify`. | Red: no match. Drop the real one: match, with signer and time. |
+| 7 | investor (a judge, by phone, if P1 item 1 is built) | Tap or click approve, confirm. | One transaction. Status `Санхүүжилт олгосон`. 1,500,000,000 mMNT moved from escrow to the company. Explorer link opens the transaction. |
+| 8 (P1) | anyone | Open `/record`. | The verified work record for the licence, with totals, signers and the token ID. |
+| 9 (P1) | anyone | Drop the tampered certificate on `/verify`. | Red: no match. Drop the real one: match, with signer and time. |
+
+On stage, steps 1 to 8 must fit in five minutes. Step 9 is for the judges' questions.
 
 Negative check before step 3: as the independent geologist, the sign button is disabled. Calling `acceptMilestone` directly (for example with `cast send`) reverts with `ConditionsNotMet`.
 
@@ -544,9 +641,11 @@ About 13 hours of work. The clock times assume a start on Thu afternoon; shift t
 | 3 | `deploy.ts`, `seed.ts`, `reset.ts` on local Anvil; seed assertions. | 1.0 | `pnpm demo:reset` gives the section 8 start state. |
 | 4 | `lib/chain.ts`, `lib/ledger.ts`, `/api/tx`, role bar. | 1.5 | A test button signs a transaction as any role. |
 | 5 | Investor decision desk, including version history and approve. | 2.5 | Steps 1, 2, 5, 7 of the walkthrough. |
-| 6 | Role workspace. | 1.5 | Steps 3, 4, 6. **P0 complete.** |
+| 6 | Role workspace, then the cheat attempts (section 10.9). | 2.5 | Steps 2a, 2b, 3, 4, 6. **P0 complete.** |
 | 7 | Testnet deploy, Vercel deploy, full walkthrough on both chains. | 1.0 | Public URL and explorer links work. |
-| 8 | P1 in this order: Verify, impact counters, timeline with EPCIS, sample lookup, explorer verification. | 2.0+ | As time allows. |
+| 8 | P1 in the order of section 4: judge's phone page, work record page, work record token, Verify, impact counters, explorer verification. | 3.5+ | As time allows. Stop wherever the code freeze falls. |
+
+The plan is now about 15 hours with the first three P1 items. If the builder is behind at Thu 24:00, the order of sacrifice is: explorer verification, impact counters, Verify, the token (keep the page), the phone page. The cheat attempts are never cut.
 
 **Cut-off points**
 
@@ -585,41 +684,38 @@ pnpm abi                   # copy the ABI from forge output to web/lib/abi.ts
 
 | # | Slide | Content | Criterion |
 |---|---|---|---|
-| 1 | Title | Relemma. One line: "Хайгуулын ажлын үе шатыг баталгаажуулж, санхүүжилтийн шийдвэр гаргах хамтын бүртгэл". Track 01. | n/a |
-| 2 | User and problem | The investor who funds exploration in tranches. The example from the proposal: 3,050 m reported against 2,870 m in shift reports; 450 samples sent, 410 results; a corrected certificate with no clear valid version. Weeks of email while the rig stands idle. | 1 |
-| 3 | Today and with Relemma | The two-panel figure from the proposal (Зураг 1). | 1, 2 |
-| 4 | The asset and the ledger | Licence → hole → sample interval → certificate. The table of who enters and signs what. Why a shared ledger: no party trusts another's spreadsheet, and no single party should hold and edit the record. Hashes on-chain, files off-chain. | 2 |
-| 5 | **Live demo** | The section 11 walkthrough. Keep this slide as a title only and switch to the app. | 3 |
+| 1 | Title | Relemma. Tagline: **«Гарын үсэг цуглуулах биш, бүртгэлийг тулгах»**. Track 01. | n/a |
+| 2 | User and problem | The investor who funds exploration in tranches. One true fact to open (see the note below). Then the example from the proposal: 3,050 m reported against 2,870 m in shift reports; 450 samples sent, 410 results; a corrected certificate with no clear valid version. Weeks of email while the rig stands idle. | 1 |
+| 3 | Why signatures are not enough | Left: "three people sign, money moves". All three can sign 3,050 m. Right: Relemma. Each party records only its own work; the contract reconciles the records and refuses what does not add up. Use the proposal's figure (Зураг 1) as the base. | 1, 2 |
+| 4 | The asset and the ledger | Licence → hole → sample interval → certificate. The table of who enters and signs what. The verified work on a licence is what the licence is worth: that record is the real-world asset, and it stays with the licence. Hashes on-chain, files off-chain. | 2 |
+| 5 | **Live demo** | The section 11 walkthrough: discrepancies, two refused cheat attempts, two fixes, the act, a judge releases the tranche, the work record. Keep this slide as a title only and switch to the app. | 3 |
 | 6 | What is real, what is simulated, what a pilot needs | **Real:** contracts on a public testnet, signatures by five separate keys, condition checks, certificate versioning, escrow release. **Simulated:** all data (fictional licence), lab system connection (documents are generated files), bank transfer (mock token), one keyholder on stage instead of five organisations. **Pilot needs:** one exploration company, its drilling contractor, one accredited lab, one investor or independent geologist; a permissioned EVM network (for example Hyperledger Besu) run by the participants; key custody for each organisation. | 3 |
 | 7 | Impact and next step | The three counters against the baseline, labelled as estimates. Extension with the same ledger model: shipments (track 02: sample and certificate linked to a shipment number) and rig shift records (track 03: no double booking). The ask: pilot partners. | 4 |
+
+**The opening fact (slide 2).** Open with one true, checkable fact about exploration. Candidate: the Bre-X case (1997). Core samples were tampered with between the drill and the lab, the reported gold deposit did not exist, and a company valued at several billion dollars collapsed. It is the reason independent verification rules for exploration results exist. Berkh must check the exact figures from a reliable source before putting them on a slide. A Mongolian example or figure would be stronger; ask a geologist or a mentor at Dev Day for one. Do not invent a statistic.
+
+**Mongolian framing for slide 2 (preferred over Bre-X once the law is checked).** Mongolia has 2,875 valid mineral licences. The holder of every exploration licence must report its exploration work to the regulator each year and show that it spent the legal minimum, or risk the licence. The investor and the regulator ask the same question, *was the work really done?*, and today both answer it with emails, spreadsheets and PDFs. See section 2B for sources and for what must be checked first.
+
+**On slide 7, add two blocks.** (1) *Who else uses the same ledger:* the regulator (annual exploration report), the drilling contractor (invoice on signed metres), the next investor (the work record). (2) *Fit with mining RWA platforms:* a verified, signed work record is the input a tokenisation platform needs before it anchors or reports anything; our contract's `conditions()` can be read by any other contract as a verification oracle. Offer a pilot on one real drilling campaign.
+
+**Also on slide 7, the next step:** paying per verified metre. The tranche is released in parts as the contractor's signed metres arrive, so the rig does not wait for the end of the stage.
 
 Rules for the deck: Mongolian text, large type, one idea per slide. Put the explorer URL and the app URL as a QR code on slide 6 or 7.
 
 ---
 
-## 15. Judge questions to prepare
+## 15. Pitch strategy and question preparation
 
-| Likely question | Short answer |
-|---|---|
-| Why a blockchain and not a shared database? | Five organisations write to this record and none of them should be able to edit or delete another's entries, or their own, after the fact. With a database, whoever hosts it has that power. Here, each entry is signed by the party that did the work, corrections add a new version and keep the old one, and every party can check the same state. |
-| How do you know the on-chain data is true? A contractor can sign a false number. | The ledger does not make a statement true. It makes it attributable and permanent, and it cross-checks independent parties: the contractor's metres against the company's claim, the geologist's dispatch against the lab's receipt, samples against signed depth, and an independent geologist's sign-off on an exact revision. A false entry now needs several organisations to collude, and it stays on record under their signatures. |
-| Who runs the network? Who pays for transactions? | In the pilot, a permissioned EVM network (for example Hyperledger Besu) with one validator per participating organisation and no public gas cost. The prototype uses a public testnet only so the judges can inspect it. |
-| Is this an RWA? Where is the token? | The real asset is the exploration licence and the work done on it: holes, core samples, assay results. We register that asset's verified state on-chain. We do not sell fractions of it. The tranche in escrow is the financial side that this verified state unlocks. A verified work history is also what any later tokenisation of the licence would need first. |
-| Do these signatures have legal weight? | In the prototype they are blockchain key signatures. In a pilot, each key is bound to an organisation in the investment agreement, which names the ledger as the agreed record for milestone evidence. Binding to Mongolian digital signature certificates is a next step to examine with a lawyer. |
-| How are keys managed? Will a lab technician handle a private key? | No. Each organisation would use a custody or MPC wallet behind a normal login, with its own approval rules. (Ask the Global MPC mentors today how their product would fit; one of the judges is from Global MPC.) |
-| Is assay data confidential? Results can move a share price. | Only hashes, counts and identifiers go on-chain. Files and results stay off-chain with access control. A permissioned network also limits who can read even the hashes. |
-| What if the lab fixes a mistake after funding? | A new version is always possible and the old one stays visible. Before funding, a new version reopens the milestone and the independent geologist must sign again. After funding, the correction belongs to the next milestone's record. |
-| Does it work with what labs and contractors use now? | In the pilot, parties upload the files they already produce (shift report, dispatch list, certificate PDF). The system hashes and records them. Direct integration with lab systems comes later. |
-| What exactly did you build in two days? | Slide 6. Say it plainly. |
-| How do you earn money? | A fee per milestone verified, paid by the investor, who carries the risk today. This is an assumption to test in the pilot. |
-| Why is the metric believable? | The demo measures the system's side on-chain. The manual baseline is an estimate. The pilot measures both on one real milestone. |
+Kept outside this repository. Ask Berkh for the file.
 
 ---
 
 ## 16. Open items for Berkh (not blocking the build)
 
+0. **Urgent:** the "Top projects" page also says "They present on 3 Dec". Two pages say 3 Dec; only the agenda says Fri 4 Dec 13:00. Ask the organisers now.
 1. Confirm the final's date, slot order and screen connection with the organisers.
-2. Ask Dev Day mentors whether a specific chain or SDK is expected or earns credit. If so, change one entry in `lib/chain.ts`.
-3. Get testnet ETH to the deployer address today.
+2. Talk to the Dev Day mentors: confirm BNB Chain or opBNB is the preferred chain.
+3. Get testnet BNB (or testnet ETH, if we fall back) to the deployer address today.
+3a. Read Minerals Law Articles 33, 48, 49.5 and 56 on legalinfo.mn, or ask a mining lawyer, before the Mongolian framing goes on slide 2. Get the newest exploration licence count from the MRPAM monthly report.
 4. Find one source for the manual baseline (weeks, number of emails), or commit to calling it an estimate.
 5. Decide who presents and who operates the laptop.
