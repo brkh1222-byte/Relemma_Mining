@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ApiError, postJson } from "@/lib/api-client";
 
-export interface AttemptResult { refused: boolean; error?: string; contract: string }
+export interface AttemptResult { refused: boolean; error?: string; expected?: string; contract: string }
 
 export function useAttempt() {
   const [running, setRunning] = useState<string | null>(null);

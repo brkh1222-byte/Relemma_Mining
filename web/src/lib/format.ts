@@ -9,9 +9,15 @@ export const tokens = (wei: string) => {
   return BigInt(whole).toLocaleString("en-US");
 };
 
+/** Ulaanbaatar time (UTC+8) everywhere on screen. */
 export const dateTime = (unixSec: string | number) => {
   const n = Number(unixSec);
-  return n ? new Date(n * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "—";
+  if (!n) return "—";
+  const t = new Date(n * 1000).toLocaleString("sv-SE", {
+    timeZone: "Asia/Ulaanbaatar", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit",
+  });
+  return `${t} (УБ)`;
 };
 
 export const txUrl = (explorer: string | null, hash: string) => (explorer ? `${explorer}/tx/${hash}` : null);

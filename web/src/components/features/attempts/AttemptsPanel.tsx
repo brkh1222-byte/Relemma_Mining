@@ -29,8 +29,10 @@ export function AttemptsPanel({ role }: { role: RoleName }) {
           {result && ids.includes(result.id) && (
             result.refused ? (
               <Banner tone="red">
-                <div className="font-semibold">{mnAttempts.banner}: {ATTEMPT_UI[result.id].message}</div>
-                <div className="text-base">{errorMn(result.error ?? "")}</div>
+                <div className="font-semibold">
+                  {mnAttempts.banner}:{" "}
+                  {result.error === result.expected ? ATTEMPT_UI[result.id].message : errorMn(result.error ?? "")}
+                </div>
                 <div className="mt-1 text-sm">{mnAttempts.footer(result.contract)}</div>
               </Banner>
             ) : (

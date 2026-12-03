@@ -1,3 +1,4 @@
+import "server-only";
 import { createPublicClient, createWalletClient, http, type Chain } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { baseSepolia, bscTestnet, foundry, opBNBTestnet } from "viem/chains";

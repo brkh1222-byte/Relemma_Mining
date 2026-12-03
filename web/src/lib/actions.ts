@@ -1,3 +1,4 @@
+import "server-only";
 import { loadDeployment, loadManifest } from "@/server/deployment";
 import { publicClient } from "@/lib/chain";
 import { ledgerAbi } from "@/lib/abi";

@@ -1,3 +1,4 @@
+import "server-only";
 /** The only file that reads process.env. Server-side only (holds role keys). */
 export type RoleName = "contractor" | "geologist" | "lab" | "qp" | "investor";
 

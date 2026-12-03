@@ -6,6 +6,15 @@ const ROLES = ["contractor", "geologist", "lab", "qp", "investor"];
 
 export class BadInput extends Error {}
 
+/** Parse a JSON body; malformed JSON becomes a 400, not a 500. */
+export async function readJson(req: Request): Promise<unknown> {
+  try {
+    return await req.json();
+  } catch {
+    throw new BadInput("malformed JSON");
+  }
+}
+
 /** Strict parse: unknown roles, actions or extra shapes are rejected. */
 export function parseTx(raw: unknown): TxBody {
   const b = raw as Record<string, unknown> | null;

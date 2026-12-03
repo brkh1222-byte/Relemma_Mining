@@ -24,7 +24,8 @@ export async function sendTx(body: TxBody) {
     const hash = await wallet.writeContract(request);
     const r = await publicClient.waitForTransactionReceipt({ hash });
     invalidateState();
-    return { hash, status: r.status, blockNumber: r.blockNumber };
+    const block = await publicClient.getBlock({ blockNumber: r.blockNumber });
+    return { hash, status: r.status, blockNumber: r.blockNumber, blockTime: block.timestamp };
   } catch (e) {
     throw new TxFailure(revertName(e) ?? "TxError", shortMessage(e));
   }

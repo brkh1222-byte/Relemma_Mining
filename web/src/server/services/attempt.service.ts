@@ -16,8 +16,8 @@ export async function runAttempt(id: string) {
       account: roleAccount(a.role), address: d.ledger, abi: ledgerAbi,
       functionName: a.fn as never, args: a.args({ accept: act.docHash, revision }) as never,
     });
-    return { refused: false, contract: d.ledger };
+    return { refused: false, expected: a.expect, contract: d.ledger };
   } catch (e) {
-    return { refused: true, error: revertName(e) ?? shortMessage(e), contract: d.ledger };
+    return { refused: true, expected: a.expect, error: revertName(e) ?? shortMessage(e), contract: d.ledger };
   }
 }
