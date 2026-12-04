@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relemma · UBBW 2026 финал</title>
+<style>
+:root{--navy:#12213F;--ink2:#44506A;--paper:#F6F7F2;--card:#FDFDFB;--line:#C9D3D6;--teal:#0A7A6E;--teal-l:#63D8C6;--teal-bg:#DDF1EC;--amber:#F2A93B;--amber-bg:#FCEFD6;--amber-ink:#7A4A00;--red:#B3261E;--drill:#C2570C;--comp:#1D5FBF;--lab:#6D3FB5;--qp:#1F7A3D;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B1528;overflow:hidden}
+body{font-family:"Fira Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--navy);cursor:default;user-select:none}
+#fit{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden}
+p,h1,h2,h3{margin:0}
+#eyebrow{position:absolute;left:60px;top:40px;font-size:18px;font-weight:600;letter-spacing:2px;color:var(--teal)}
+#title{position:absolute;left:60px;top:70px;width:1480px;font-size:44px;font-weight:700;line-height:1.15}
+#caption{position:absolute;left:60px;top:752px;width:1480px;font-size:24px;line-height:1.4;color:var(--ink2)}
+.swap{animation:swap .5s ease-out both}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#progress{position:absolute;left:60px;right:60px;bottom:26px;display:flex;gap:8px}
+#progress i{flex:1;height:6px;border-radius:3px;background:#D5DCDD;transition:background .4s}
+#progress i.on{background:var(--teal)}
+#hint{position:absolute;right:60px;top:42px;font-size:15px;color:#7C879B;transition:opacity .4s}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:20}
+
+#stage{position:absolute;inset:0;transition:opacity .6s,filter .6s}
+#stage.dim{opacity:.2;filter:blur(3px)}
+#stage.gone{opacity:0}
+.collabel{position:absolute;top:178px;font-size:16px;font-weight:700;letter-spacing:2px;color:var(--ink2)}
+
+/* laptops */
+.lap{position:absolute;top:215px;width:420px}
+.scr{height:330px;border:10px solid var(--navy);border-radius:16px 16px 0 0;background:var(--card);position:relative;overflow:hidden;transition:box-shadow .5s}
+.base{height:20px;margin:0 -36px;background:#2A3A5C;border-radius:0 0 16px 16px;position:relative}
+.base:after{content:"";position:absolute;left:50%;top:0;width:90px;height:6px;margin-left:-45px;background:#475A82;border-radius:0 0 6px 6px}
+.lap.glow .scr{box-shadow:0 0 0 8px rgba(10,122,110,.22)}
+.pills{position:absolute;top:600px;display:flex;gap:8px}
+.pills p{font-size:15px;font-weight:600;padding:6px 12px;border-radius:20px;background:#E3E7EA;color:var(--ink2)}
+#ex{padding:18px 20px}
+#exh{font-size:15px;font-weight:700;letter-spacing:1.5px;color:var(--ink2);margin-bottom:12px}
+#exl p{font-size:19px;line-height:1.3;font-weight:600;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--mono);min-height:43px;display:flex;justify-content:space-between;gap:10px}
+#exl p b{font-family:"Fira Sans",-apple-system,sans-serif;font-size:15px;padding:3px 9px;border-radius:12px;flex:none;align-self:center;animation:swap .4s both}
+#exl p.typing{justify-content:flex-start;gap:0}
+#exl .no b{background:var(--red);color:#fff}
+#exl .ok b{background:var(--teal);color:#fff}
+#exl .money{font-family:inherit;font-size:25px;color:var(--teal);border:none;justify-content:center;background:var(--teal-bg);border-radius:10px;margin-top:10px;animation:swap .5s both}
+#cur{display:inline-block;width:11px;height:22px;background:var(--navy);vertical-align:-4px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#keys{position:absolute;left:60px;top:572px;width:420px;display:flex;gap:6px;justify-content:center;opacity:0;transition:opacity .4s}
+#keys.on{opacity:1}
+#keys i{width:22px;height:8px;border-radius:3px;background:#B9C2CC;animation:key .5s infinite alternate}
+#keys i:nth-child(2n){animation-delay:.13s}#keys i:nth-child(3n){animation-delay:.31s}#keys i:nth-child(5n){animation-delay:.22s}
+@keyframes key{to{background:var(--navy);transform:translateY(2px)}}
+
+#wires{position:absolute;left:0;top:0}
+.wire{fill:none;stroke:var(--navy);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease-in-out,opacity .5s,stroke .5s;opacity:0}
+.wire.on{stroke-dashoffset:0;opacity:1}
+#wDirect{stroke:#8A94A3;stroke-width:4}
+.wire.clean{stroke:var(--teal)}
+
+#node{position:absolute;left:680px;top:260px;width:240px;height:240px;border-radius:50%;background:var(--navy);color:#F6F7F2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transform:scale(.5);transition:opacity .5s,transform .6s cubic-bezier(.2,1.3,.4,1);box-shadow:0 18px 40px rgba(18,33,63,.3)}
+#node.on{opacity:1;transform:none}
+#node.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#node b{font-size:34px}
+#node span{font-size:15px;color:#A9C0DA;margin-top:2px}
+.mchain{display:flex;gap:6px;margin-top:9px;align-items:center}
+.mchain i{width:20px;height:15px;border-radius:3px;background:#2E4576;animation:mc 1.8s infinite}
+.mchain i:nth-child(2){animation-delay:.3s}.mchain i:nth-child(3){animation-delay:.6s}.mchain i:nth-child(4){animation-delay:.9s}
+@keyframes mc{0%,60%,100%{background:#2E4576}30%{background:#63D8C6}}
+#nstate{font-size:17px;font-weight:700;margin-top:10px;padding:5px 12px;border-radius:14px;background:#1C2F55;color:#C5D2E3;transition:background .4s,color .4s}
+#nstate.a{background:var(--amber);color:#1C1400}#nstate.r{background:var(--red);color:#fff}#nstate.t{background:var(--teal-l);color:#06302B}
+#ring{position:absolute;inset:-16px;border-radius:50%;border:5px dashed var(--teal-l);opacity:0;transition:opacity .5s}
+#node.busy #ring{opacity:1;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#stages{position:absolute;left:630px;top:528px;width:340px}
+#stages p{font-size:16px;font-weight:600;padding:8px 14px;border-radius:10px;margin-bottom:7px;background:#E3E7EA;color:#8A94A3;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,background .4s,color .4s}
+#stages.on p{opacity:1;transform:none;background:var(--teal-bg);color:#07564E}
+#stages.on p:nth-child(1){transition-delay:.6s}#stages.on p:nth-child(2){transition-delay:1.1s}#stages.on p:nth-child(3){transition-delay:1.6s}
+
+.layer{position:absolute;inset:0;padding:12px 16px;opacity:0;transition:opacity .5s;pointer-events:none}
+.layer.show{opacity:1}
+#idle{display:flex;align-items:center;justify-content:center;font-size:19px;color:#8A94A3;text-align:center}
+.mm{border:2px solid var(--amber);background:var(--amber-bg);border-radius:12px;padding:9px 13px;margin-bottom:9px;opacity:0;transform:translateX(-14px);transition:opacity .4s,transform .4s}
+#mis.show .mm{opacity:1;transform:none}
+#mis.show .mm:nth-child(1){transition-delay:.9s}#mis.show .mm:nth-child(2){transition-delay:1.4s}#mis.show .mm:nth-child(3){transition-delay:1.9s}
+.mm b{display:block;font-size:20px}.mm span{font-size:15px;color:var(--amber-ink)}
+#mis .q{font-size:16px;color:var(--ink2);margin-top:4px}
+#status{display:inline-block;font-size:14px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:6px;transition:background .4s,color .4s}
+.st-a{background:var(--amber);color:#1C1400}.st-t{background:var(--teal);color:#fff}.st-n{background:var(--navy);color:#fff}
+.cond{display:flex;align-items:center;gap:10px;height:35px;border-top:1px solid var(--line)}
+.cond .ic{width:24px;height:24px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-style:normal;background:var(--amber);color:#1C1400;transition:background .4s,color .4s}
+.cond.ok .ic{background:var(--teal);color:#fff}
+.cond .l{font-size:15px;color:var(--ink2)}
+.cond .val{font-size:16px;font-weight:700;margin-left:auto}
+.cond.flash{animation:flash .9s}
+@keyframes flash{0%{background:rgba(99,216,198,.6)}100%{background:transparent}}
+#btn{margin-top:7px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;background:#E3E7EA;color:#8A94A3;transition:background .4s,color .4s,transform .15s}
+#btn.on{background:var(--teal);color:#fff;animation:pulse 1.5s ease-in-out infinite}
+#btn.press{transform:scale(.94)}
+#btn.done{background:var(--navy);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(10,122,110,.22)}}
+#why{font-size:14px;color:var(--ink2);margin-top:4px;text-align:center}
+#tap{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(18,33,63,.35);border:3px solid var(--navy);opacity:0;pointer-events:none;z-index:6}
+#rip{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid var(--teal);opacity:0;pointer-events:none;z-index:6}
+.pk{position:absolute;left:0;top:0;padding:7px 13px;border-radius:9px;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;box-shadow:0 6px 14px rgba(18,33,63,.25);pointer-events:none;z-index:5}
+
+/* chapters */
+.ov{position:absolute;left:60px;right:60px;opacity:0;pointer-events:none;transition:opacity .6s .15s,transform .6s .15s;transform:translateY(20px)}
+.ov.show{opacity:1;transform:none}
+.seq{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.ov.show .seq{opacity:1;transform:none;transition-delay:calc(var(--i) * 260ms + 200ms)}
+#ovTitle{top:240px;text-align:center}
+#ovTitle h1{font-size:150px;font-weight:700;line-height:1}
+#ovTitle .tag{font-size:40px;font-weight:600;color:var(--teal);margin-top:26px}
+#ovTitle .sub{font-size:28px;color:var(--ink2);margin-top:40px;line-height:1.4}
+
+/* where in mining, with pictures */
+#ovWhere{top:190px}
+.road{display:flex;align-items:stretch}
+.stop{flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 20px 14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.stop .n{font-size:17px;font-weight:700;color:#8A94A3}
+.stop .t{font-size:29px;font-weight:700;line-height:1.15}
+.stop .d{font-size:18px;color:var(--ink2);line-height:1.35;min-height:48px}
+.stop svg{display:block;width:100%;height:auto;margin-top:auto;border-radius:10px}
+.stop:not(.here) svg{opacity:.55}
+.stop.here{background:var(--teal-bg);border:3px solid var(--teal);transform:translateY(14px);flex:1.25}
+.ov.show .stop.here{animation:herepulse 1.8s ease-in-out 1.6s 2}
+@keyframes herepulse{50%{box-shadow:0 0 0 14px rgba(10,122,110,.18)}}
+.stop.here .n{color:var(--teal)}
+.flag{position:absolute;top:-20px;right:18px;background:var(--teal);color:#fff;font-size:16px;font-weight:700;letter-spacing:1.5px;padding:7px 14px;border-radius:20px}
+.arr{width:40px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#9AA6B5;flex:none}
+.scene .rig{animation:vib .14s infinite alternate}
+@keyframes vib{to{transform:translateX(.7px)}}
+.scene .string{transform-box:fill-box;transform-origin:50% 0;animation:drill 4.5s ease-in-out infinite}
+.scene .bit{animation:bit 4.5s ease-in-out infinite}
+@keyframes drill{0%{transform:scaleY(.04)}60%,82%{transform:scaleY(1)}100%{transform:scaleY(.04)}}
+@keyframes bit{0%{transform:translateY(0)}60%,82%{transform:translateY(58px)}100%{transform:translateY(0)}}
+.scene .dust{animation:dust 1.1s ease-out infinite;opacity:0}
+.scene .dust:nth-of-type(2){animation-delay:.35s}.scene .dust:nth-of-type(3){animation-delay:.7s}
+@keyframes dust{0%{opacity:.8;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),-14px)}}
+.scene .core{opacity:0;animation:core 3.6s ease-in-out infinite}
+.scene .core:nth-of-type(2){animation-delay:1.2s}.scene .core:nth-of-type(3){animation-delay:2.4s}
+@keyframes core{0%{opacity:0;transform:translate(0,0)}12%{opacity:1;transform:translate(0,0)}65%{opacity:1;transform:translate(92px,0)}75%,100%{opacity:0;transform:translate(92px,0)}}
+.scene .bub{animation:bub 1.6s ease-in infinite;opacity:0}
+.scene .bub:nth-of-type(2){animation-delay:.5s}.scene .bub:nth-of-type(3){animation-delay:1s}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.scene .ore{animation:ore 2s ease-in-out infinite alternate}
+@keyframes ore{to{fill:#F6C566}}
+.cycle{display:flex;align-items:center;gap:16px;margin-top:44px;justify-content:center}
+.cycle .c{font-size:26px;font-weight:700;padding:14px 24px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.cycle .c.stuck{background:var(--amber-bg);border-color:var(--amber);color:var(--amber-ink);position:relative}
+.cycle .c.stuck span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font-size:18px;font-weight:600;color:var(--amber-ink)}
+.cycle .a{font-size:28px;color:#9AA6B5}
+.cycle .lead{font-size:22px;color:var(--ink2);font-weight:600;margin-right:6px}
+
+/* blockchain 1: one ledger, identical copies */
+#ovLedger{top:190px}
+.copies{display:flex;gap:26px}
+.copy{flex:1}
+.copy .who{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin-bottom:10px;height:26px}
+.copy .who i{width:16px;height:16px;border-radius:8px;background:var(--c)}
+.copy .mon2{background:var(--navy);border-radius:16px;padding:16px;height:360px;position:relative}
+.copy .same{position:absolute;left:16px;right:16px;bottom:12px;text-align:center;font-size:16px;font-weight:700;color:#7FE0CF;letter-spacing:1px}
+.blk{background:#1C2F55;border-left:6px solid var(--c);border-radius:8px;padding:0 12px;color:#E8EDF5;font-size:17px;font-weight:600;display:flex;gap:10px;align-items:center;position:relative;height:44px}
+.blk + .blk{margin-top:16px}
+.blk + .blk:before{content:"";position:absolute;left:50%;top:-16px;width:4px;height:16px;margin-left:-2px;background:#63D8C6}
+.blk b{color:#7FE0CF;font-size:14px}
+.blk.new{animation:pop .5s both,glow 1.3s .3s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(99,216,198,.95)}100%{box-shadow:0 0 0 16px rgba(99,216,198,0)}}
+.vs{display:flex;gap:26px;margin-top:22px;align-items:center;justify-content:center}
+.vs p{font-size:21px;font-weight:600;padding:10px 18px;border-radius:12px}
+.vs .old{background:#ECEFF1;color:#6B7688;text-decoration:line-through}
+.vs .new2{background:var(--teal-bg);color:#07564E}
+
+/* blockchain 2: tamper breaks the chain */
+#ovTamper{top:215px}
+.tchain{display:flex;align-items:center;justify-content:center}
+.tb{width:310px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .4s,background .4s,opacity .4s}
+.tb .h{font-size:15px;font-weight:700;color:#8A94A3;letter-spacing:1px}
+.tb .v{font-size:29px;font-weight:700;margin:6px 0 12px;min-height:36px;transition:color .3s}
+.tb .v s{color:#8A94A3;font-size:20px;margin-right:6px}
+.tb .hs{font-family:var(--mono);font-size:16px;padding:6px 9px;border-radius:7px;background:#EEF2F3;margin-top:6px;display:flex;justify-content:space-between;transition:background .3s,color .3s}
+.tb .hs em{font-style:normal;font-weight:700;color:var(--teal)}
+.tb.bad{border-color:var(--red);background:#FBE3E0}
+.tb.bad .v{color:var(--red)}
+.tb.stale{opacity:.45}
+.tb .hs.bad{background:var(--red);color:#fff}.tb .hs.bad em{color:#fff}
+.lnk{width:56px;height:8px;border-radius:4px;background:var(--teal);position:relative;flex:none;transition:background .3s}
+.lnk.bad{background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 18px)}
+.lnk.bad:after{content:"✗";position:absolute;left:50%;top:-36px;transform:translateX(-50%);color:var(--red);font-weight:700;font-size:28px;animation:pop .4s both}
+.legend{text-align:center;font-size:20px;color:var(--ink2);margin-top:22px}
+.legend b{font-family:var(--mono);color:var(--teal)}
+.peers{display:flex;gap:22px;margin-top:34px;justify-content:center}
+.peer{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:14px;background:var(--teal-bg);font-size:20px;white-space:nowrap;font-weight:700;color:#07564E;transition:background .4s,color .4s,transform .3s}
+.peer i{width:30px;height:22px;border:3px solid currentColor;border-radius:4px;flex:none}
+.peer.bad{background:var(--red);color:#fff;transform:scale(1.04)}
+
+/* blockchain 3: keys decide who writes */
+#ovSign{top:190px}
+.sbox{position:relative;height:440px}
+.srow{position:absolute;left:0;width:1480px;height:110px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.who2{width:330px;display:flex;align-items:center;gap:14px;font-size:21px;font-weight:700;flex:none}
+.who2 svg{width:66px;height:32px;flex:none}
+.lane{position:relative;width:600px;height:56px;flex:none}
+.rec{position:absolute;left:0;top:6px;padding:10px 16px;border-radius:10px;font-size:19px;font-weight:700;color:#fff;white-space:nowrap}
+.res{position:absolute;left:1170px;width:310px;font-size:19px;font-weight:700;line-height:1.3;opacity:0;transition:opacity .4s}
+.res.on{opacity:1}.res.ok{color:var(--teal)}.res.no{color:var(--red)}
+.gate{position:absolute;z-index:2;left:950px;top:0;width:200px;height:440px;border-radius:20px;background:var(--navy);color:#F6F7F2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.gate b{font-size:26px}.gate span{font-size:16px;color:#A9C0DA;line-height:1.35;padding:0 14px}
+.gate.okp{animation:okp .6s}.gate.nop{animation:nop .6s}
+@keyframes okp{0%{box-shadow:0 0 0 0 rgba(99,216,198,.9)}100%{box-shadow:0 0 0 22px rgba(99,216,198,0)}}
+@keyframes nop{0%{background:var(--red)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}100%{background:var(--navy);transform:none}}
+
+/* blockchain 4: smart contract releases money */
+#ovContract{top:190px}
+.cwrap{display:flex;gap:34px;align-items:center}
+.rule{width:640px;background:var(--navy);color:#E8EDF5;border-radius:18px;padding:20px 26px;font-family:var(--mono);font-size:20px;flex:none}
+.rule .hd2{font-family:"Fira Sans",sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;color:#7FE0CF;margin-bottom:8px}
+.rule .ln{display:flex;align-items:center;gap:14px;height:46px}
+.rule .ln i{width:20px;height:20px;border-radius:10px;background:#3A4C72;flex:none;transition:background .3s,box-shadow .3s}
+.rule .ln.on i{background:var(--teal-l);box-shadow:0 0 14px var(--teal-l)}
+.rule .kw{color:#F6C566;font-weight:700}
+.vault{width:290px;height:300px;border-radius:24px;background:var(--card);border:4px solid var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:border-color .4s;flex:none}
+.vault.open{border-color:var(--teal)}
+.vault svg{width:92px;height:110px}
+.vault .shackle{transform-box:fill-box;transform-origin:100% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.vault.open .shackle{transform:translateY(-12px) rotate(-22deg)}
+.vault .body{transition:fill .4s}
+.vault.open .body{fill:var(--teal)}
+.vault .amt{font-size:28px;font-weight:700}
+.vault .lbl{font-size:17px;color:var(--ink2)}
+.wallet{flex:1;height:300px;border-radius:24px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:border-color .4s}
+.wallet.full{border-color:var(--teal)}
+.wallet .lbl{font-size:19px;font-weight:700;color:var(--comp)}
+.wallet .bal{font-size:36px;font-weight:700;font-variant-numeric:tabular-nums}
+#token{margin-top:28px;display:flex;align-items:center;gap:20px;padding:16px 26px;border-radius:16px;background:var(--teal-bg);border:3px solid var(--teal);opacity:0;transform:scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+#token.on{opacity:1;transform:none}
+#token svg{width:56px;height:60px;flex:none}
+#token b{font-size:24px;display:block}
+#token span{font-size:18px;color:var(--ink2)}
+
+/* the rest */
+#ovApp{top:250px;text-align:center}
+#ovApp h2{font-size:76px;font-weight:700}
+#ovApp p{font-size:26px;color:var(--ink2);margin-top:30px;line-height:1.5}
+.cols{display:flex;gap:24px}
+.col{flex:1;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--teal);border-radius:18px;padding:26px 28px}
+.col h3{font-size:28px;margin-bottom:10px}
+.col ul{margin:0;padding-left:22px;font-size:21px;line-height:1.4;color:var(--ink2)}
+.col li{margin-top:9px}
+.col.sim{border-top-color:var(--amber)}.col.pil{border-top-color:var(--navy)}
+#ovReal,#ovImpact{top:190px}
+.met .w{font-size:22px;font-weight:600;min-height:58px}
+.met .n{font-size:66px;font-weight:700;color:var(--teal);line-height:1.1;margin:6px 0}
+.met .b{font-size:19px;color:var(--ink2);line-height:1.35}
+.two{display:flex;gap:28px;margin-top:24px}
+.note{flex:1;border-left:8px solid var(--teal);padding:4px 0 4px 22px}
+.note b{font-size:23px;display:block}.note span{font-size:19px;color:var(--ink2);line-height:1.35}
+#ask{margin-top:24px;background:var(--navy);color:#F6F7F2;border-radius:16px;padding:22px 30px;font-size:26px;font-weight:600}
+
+/* presenter window */
+body.presenter{overflow:auto;background:#0E1A30;color:#E8EDF5;user-select:text}
+body.presenter #fit{display:none}
+#pv{display:none;padding:28px 36px;max-width:1100px;margin:0 auto}
+body.presenter #pv{display:block}
+#pv .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+#pvStep{font-size:20px;color:#7FE0CF;font-weight:700;letter-spacing:1px}
+#pvClock{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+#pvClock.late{color:#F6C566}
+#pvSlot{font-size:20px;color:#A9C0DA;margin-top:4px}
+#pvTitle{font-size:34px;font-weight:700;margin:14px 0 18px;line-height:1.2}
+#pvNotes{font-size:27px;line-height:1.5;white-space:pre-line}
+#pvNotes b{color:#F6C566}
+#pvNext{margin-top:28px;padding-top:18px;border-top:1px solid #2A3B5E;font-size:20px;color:#A9C0DA}
+#pvKeys{margin-top:18px;font-size:16px;color:#6F82A3}
+</style>
+</head>
+<body>
+<div id="fit">
+  <p id="eyebrow"></p>
+  <h2 id="title"></h2>
+  <p id="hint">→ дараагийн · ← өмнөх · R дахин · F бүтэн дэлгэц · P илтгэгчийн тэмдэглэл</p>
+
+  <div id="stage">
+    <p class="collabel" style="left:60px">ГҮЙЦЭТГЭГЧИЙН КОМПЬЮТЕР</p>
+    <p class="collabel" style="left:1120px">ХӨРӨНГӨ ОРУУЛАГЧИЙН КОМПЬЮТЕР</p>
+    <svg id="wires" width="1600" height="900" viewBox="0 0 1600 900">
+      <path id="wDirect" class="wire" pathLength="1" d="M480,380 C600,380 610,270 720,300 S850,480 800,430 S700,310 860,320 S1010,380 1120,380"/>
+      <path id="wIn" class="wire" pathLength="1" d="M480,380 L680,380"/>
+      <path id="wOut" class="wire" pathLength="1" d="M920,380 L1120,380"/>
+      <g id="parts"></g>
+    </svg>
+    <div class="lap" id="lapE" style="left:60px"><div class="scr" id="ex"><p id="exh"></p><div id="exl"></div></div><div class="base"></div></div>
+    <div id="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pills" style="left:60px"><p>Өрөмдлөгийн компани</p><p>Лаборатори</p><p>Геологич</p></div>
+    <div id="node"><div id="ring"></div><b>Relemma</b><span>блокчэйн бүртгэл</span><div class="mchain"><i></i><i></i><i></i><i></i></div><p id="nstate"></p></div>
+    <div id="stages"><p>1 · Хэн бүртгэснийг шалгана</p><p>2 · Тоонуудыг хооронд нь тулгана</p><p>3 · Зөрүүг шууд харуулна</p></div>
+    <div class="lap" id="lapI" style="left:1120px"><div class="scr">
+      <div class="layer" id="idle">Мэдээлэл хүлээж байна…</div>
+      <div class="layer" id="mis">
+        <div class="mm"><b>3,050 м ≠ 2,870 м</b><span>компанийн тайлан · өрөмдлөгийн тайлан</span></div>
+        <div class="mm"><b>450 дээж ≠ 410 хариу</b><span>илгээсэн · шинжилсэн</span></div>
+        <div class="mm"><b>Гэрчилгээ v1 уу, v2 уу?</b><span>аль нь зөв нь тодорхойгүй</span></div>
+        <p class="q">Аль тоо зөв бэ? Хэнээс асуух вэ?</p>
+      </div>
+      <div class="layer" id="desk">
+        <span id="status"></span>
+        <div class="cond" id="c0"><i class="ic"></i><p class="l">Өрөмдлөг ≥ 3,000 м</p><p class="val"></p></div>
+        <div class="cond" id="c1"><i class="ic"></i><p class="l">Дээж лабораторид очсон</p><p class="val"></p></div>
+        <div class="cond" id="c2"><i class="ic"></i><p class="l">Дээж шинжлэгдсэн</p><p class="val"></p></div>
+        <div class="cond" id="c3"><i class="ic"></i><p class="l">Гэрчилгээ зөв</p><p class="val"></p></div>
+        <div class="cond" id="c4"><i class="ic"></i><p class="l">Геологич баталсан</p><p class="val"></p></div>
+        <div id="btn">Зөвшөөрөх</div>
+        <p id="why"></p>
+      </div>
+    </div><div class="base"></div></div>
+    <div class="pills" style="left:1120px"><p>Хөрөнгө оруулагч</p></div>
+    <div id="packets"></div>
+    <div id="tap"></div><div id="rip"></div>
+  </div>
+
+  <div class="ov" id="ovTitle">
+    <h1>Relemma</h1>
+    <p class="tag">«Гарын үсэг цуглуулах биш, бүртгэлийг тулгах»</p>
+    <p class="sub">Хөрөнгө оруулагч дараагийн мөнгөө өгөхөөсөө өмнө<br>ажил үнэхээр хийгдсэн эсэхийг нэг дэлгэцээс харна.</p>
+  </div>
+
+  <div class="ov" id="ovWhere">
+    <div class="road">
+      <div class="stop seq" style="--i:0"><p class="n">1</p><p class="t">Тусгай зөвшөөрөл</p><p class="d">Газар дээр хайгуул хийх эрх</p>
+        <svg viewBox="0 0 300 130" aria-label="Тусгай зөвшөөрлийн баримт"><rect width="300" height="130" fill="#EEF1F2"/><rect x="112" y="12" width="76" height="106" rx="5" fill="#fff" stroke="#9AA6B5" stroke-width="2"/><path d="M124 32h52M124 46h52M124 60h38M124 74h46" stroke="#C9D3D6" stroke-width="5" stroke-linecap="round"/><circle cx="166" cy="98" r="13" fill="none" stroke="#0A7A6E" stroke-width="4"/><path d="M160 98l4 4 8-8" stroke="#0A7A6E" stroke-width="3" fill="none"/></svg></div>
+      <p class="arr seq" style="--i:1">→</p>
+      <div class="stop here seq" style="--i:1"><p class="flag">БИД ЭНД</p><p class="n">2</p><p class="t">Хайгуул</p><p class="d">Цооног өрөмдөнө, дээж авна, лабораторид шинжлүүлнэ</p>
+        <svg class="scene" viewBox="0 0 300 130" aria-label="Өрөмдлөгийн машин газар өрөмдөж, дээжийг лабораторид илгээж байна">
+          <rect width="300" height="130" fill="#EAF6F3"/>
+          <path d="M0 56H300V130H0Z" fill="#E6D9BF"/>
+          <path d="M0 80C60 76 120 86 180 80S260 76 300 82V130H0Z" fill="#D6C29C"/>
+          <path d="M0 104C70 100 140 110 210 103S280 101 300 105V130H0Z" fill="#BFA77B"/>
+          <ellipse class="ore" cx="70" cy="118" rx="24" ry="6" fill="#E0A420"/>
+          <g class="rig"><path d="M54 52L70 10L86 52M60 38H80M64 25H76" stroke="#12213F" stroke-width="3" fill="none"/><rect x="48" y="50" width="44" height="6" fill="#12213F"/><rect x="88" y="38" width="18" height="14" rx="2" fill="#C2570C"/></g>
+          <rect class="string" x="68.5" y="56" width="3" height="60" fill="#44506A"/>
+          <g class="bit"><path d="M66 56h8l-4 7z" fill="#12213F"/></g>
+          <circle class="dust" cx="70" cy="56" r="2.5" fill="#BFA77B" style="--dx:-10px"/><circle class="dust" cx="70" cy="56" r="2" fill="#BFA77B" style="--dx:9px"/><circle class="dust" cx="70" cy="56" r="2.5" fill="#BFA77B" style="--dx:-4px"/>
+          <rect class="core" x="108" y="45" width="16" height="7" rx="3.5" fill="#9A8466" stroke="#6B5A42"/><rect class="core" x="108" y="45" width="16" height="7" rx="3.5" fill="#9A8466" stroke="#6B5A42"/><rect class="core" x="108" y="45" width="16" height="7" rx="3.5" fill="#9A8466" stroke="#6B5A42"/>
+          <path d="M248 18h14v12l11 22h-36l11-22z" fill="#fff" stroke="#6D3FB5" stroke-width="3" stroke-linejoin="round"/><path d="M241 44h28l3 8h-34z" fill="#B9A3E3"/>
+          <circle class="bub" cx="252" cy="44" r="2.5" fill="#6D3FB5"/><circle class="bub" cx="258" cy="46" r="2" fill="#6D3FB5"/><circle class="bub" cx="263" cy="44" r="2.5" fill="#6D3FB5"/>
+          <path d="M130 30h96" stroke="#6D3FB5" stroke-width="2" stroke-dasharray="4 5"/>
+        </svg></div>
+      <p class="arr seq" style="--i:2">→</p>
+      <div class="stop seq" style="--i:2"><p class="n">3</p><p class="t">Уурхай барих</p><p class="d">Нөөц батлагдсаны дараа</p>
+        <svg viewBox="0 0 300 130" aria-label="Барилгын кран"><rect width="300" height="130" fill="#EEF1F2"/><path d="M0 112H300" stroke="#9AA6B5" stroke-width="4"/><path d="M110 112V22M86 22H214M110 22L136 22M110 40L140 22" stroke="#44506A" stroke-width="5" fill="none"/><path d="M190 22V70" stroke="#44506A" stroke-width="2"/><rect x="178" y="70" width="24" height="18" fill="#F2A93B"/><rect x="200" y="92" width="44" height="20" fill="#C9D3D6"/></svg></div>
+      <p class="arr seq" style="--i:3">→</p>
+      <div class="stop seq" style="--i:3"><p class="n">4</p><p class="t">Олборлолт</p><p class="d">Бүтээгдэхүүн гаргана</p>
+        <svg viewBox="0 0 300 130" aria-label="Уурхайн ачааны машин"><rect width="300" height="130" fill="#EEF1F2"/><path d="M0 112H300" stroke="#9AA6B5" stroke-width="4"/><path d="M84 66H186L176 92H90Z" fill="#F2A93B"/><path d="M100 66C110 50 160 50 170 66Z" fill="#8A7A5C"/><rect x="186" y="72" width="34" height="22" rx="3" fill="#E08E1B"/><circle cx="110" cy="100" r="12" fill="#12213F"/><circle cx="200" cy="100" r="12" fill="#12213F"/></svg></div>
+    </div>
+    <div class="cycle">
+      <p class="lead seq" style="--i:5">Хайгуулыг хэсэг хэсгээр санхүүжүүлдэг:</p>
+      <p class="c seq" style="--i:6">Ажил хийнэ</p><p class="a seq" style="--i:6">→</p>
+      <p class="c stuck seq" style="--i:7">Шалгана<span>энд долоо хоногоор гацдаг</span></p><p class="a seq" style="--i:7">→</p>
+      <p class="c seq" style="--i:8">Дараагийн мөнгө</p>
+    </div>
+  </div>
+
+  <div class="ov" id="ovLedger">
+    <div class="copies">
+      <div class="copy seq" style="--i:0;--c:#C2570C"><p class="who"><i></i>Өрөмдлөгийн компани</p><div class="mon2"><div class="chain"></div><p class="same">ХУУЛБАР 1</p></div></div>
+      <div class="copy seq" style="--i:1;--c:#6D3FB5"><p class="who"><i></i>Лаборатори</p><div class="mon2"><div class="chain"></div><p class="same">ХУУЛБАР 2</p></div></div>
+      <div class="copy seq" style="--i:2;--c:#1D5FBF"><p class="who"><i></i>Хайгуулын компани</p><div class="mon2"><div class="chain"></div><p class="same">ХУУЛБАР 3</p></div></div>
+      <div class="copy seq" style="--i:3;--c:#12213F"><p class="who"><i></i>Хөрөнгө оруулагч</p><div class="mon2"><div class="chain"></div><p class="same">ХУУЛБАР 4</p></div></div>
+    </div>
+    <div class="vs seq" style="--i:5"><p class="old">4 өөр файл, 4 өөр тоо</p><p style="font-size:30px;color:#9AA6B5;padding:0">→</p><p class="new2">1 дэвтэр, 4 ижил хуулбар</p></div>
+  </div>
+
+  <div class="ov" id="ovTamper">
+    <div class="tchain">
+      <div class="tb" id="t1"><p class="h">БЛОК #1</p><p class="v">Зөвшөөрөл</p><p class="hs"><span>хээ</span><em>a3f9</em></p><p class="hs"><span>өмнөх</span><em>0000</em></p></div>
+      <i class="lnk" id="k1"></i>
+      <div class="tb" id="t2"><p class="h">БЛОК #2</p><p class="v">Өрөмдлөг 2,870 м</p><p class="hs" id="h2"><span>хээ</span><em>7c21</em></p><p class="hs"><span>өмнөх</span><em>a3f9</em></p></div>
+      <i class="lnk" id="k2"></i>
+      <div class="tb" id="t3"><p class="h">БЛОК #3</p><p class="v">Дээж 450 ш</p><p class="hs"><span>хээ</span><em>19be</em></p><p class="hs" id="p3"><span>өмнөх</span><em>7c21</em></p></div>
+      <i class="lnk" id="k3"></i>
+      <div class="tb" id="t4"><p class="h">БЛОК #4</p><p class="v">Гэрчилгээ B-03</p><p class="hs"><span>хээ</span><em>d04a</em></p><p class="hs"><span>өмнөх</span><em>19be</em></p></div>
+    </div>
+    <p class="legend"><b>хээ</b> (хэш) = блокийн агуулгаас тооцсон хурууны хээ. Нэг тэмдэгт өөрчлөгдвөл хээ бүхэлдээ өөр болно.</p>
+    <div class="peers">
+      <p class="peer" id="q0"><i></i><span>Өрөмдлөгийн компанийн хуулбар: ижил</span></p>
+      <p class="peer" id="q1"><i></i><span>Лабораторийн хуулбар: ижил</span></p>
+      <p class="peer" id="q2"><i></i><span>Хөрөнгө оруулагчийн хуулбар: ижил</span></p>
+    </div>
+  </div>
+
+  <div class="ov" id="ovSign">
+    <div class="sbox">
+      <div class="gate"><b>Блокчэйн</b><span>Түлхүүр бүрийг шалгана: энэ хүн үүнийг бичих эрхтэй юу?</span></div>
+      <div class="srow" style="top:0"><p class="who2"><svg viewBox="0 0 66 32" style="color:#C2570C"><circle cx="14" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 16H62M52 16V26M60 16V24" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Өрөмдлөгийн компани</p><div class="lane"><p class="rec" style="background:#C2570C">Өрөмдлөг +180 м</p></div><p class="res ok">✓ Бүртгэгдлээ</p></div>
+      <div class="srow" style="top:110px"><p class="who2"><svg viewBox="0 0 66 32" style="color:#6D3FB5"><circle cx="14" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 16H62M52 16V26M60 16V24" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Лаборатори</p><div class="lane"><p class="rec" style="background:#6D3FB5">Гэрчилгээ B-06</p></div><p class="res ok">✓ Бүртгэгдлээ</p></div>
+      <div class="srow" style="top:220px"><p class="who2"><svg viewBox="0 0 66 32" style="color:#1F7A3D"><circle cx="14" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 16H62M52 16V26M60 16V24" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Бие даасан геологич</p><div class="lane"><p class="rec" style="background:#1F7A3D">Хүлээн авах акт</p></div><p class="res ok">✓ Бүртгэгдлээ</p></div>
+      <div class="srow" style="top:330px;border-bottom:none"><p class="who2"><svg viewBox="0 0 66 32" style="color:#1D5FBF"><circle cx="14" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 16H62M52 16V26M60 16V24" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Хайгуулын компани</p><div class="lane"><p class="rec" style="background:#1D5FBF">Өрөмдлөг 3,050 м</p></div><p class="res no">✗ Татгалзлаа: метрийг зөвхөн өрөмдлөгийн компани бичнэ</p></div>
+    </div>
+  </div>
+
+  <div class="ov" id="ovContract">
+    <div class="cwrap">
+      <div class="rule">
+        <p class="hd2">УХААЛАГ ГЭРЭЭ · ДҮРЭМ НЬ КОД</p>
+        <p class="ln"><i></i><span><span class="kw">ХЭРЭВ</span> өрөмдлөг ≥ 3,000 м</span></p>
+        <p class="ln"><i></i><span>&#160;&#160;<span class="kw">БА</span> бүх дээж шинжлэгдсэн</span></p>
+        <p class="ln"><i></i><span>&#160;&#160;<span class="kw">БА</span> гэрчилгээ зөв</span></p>
+        <p class="ln"><i></i><span>&#160;&#160;<span class="kw">БА</span> геологич баталсан</span></p>
+        <p class="ln"><i></i><span>&#160;&#160;<span class="kw">БА</span> хөрөнгө оруулагч зөвшөөрсөн</span></p>
+        <p class="ln"><i></i><span><span class="kw">ТЭГВЭЛ</span> ₮1.5 тэрбум → компани</span></p>
+      </div>
+      <div class="vault" id="vault">
+        <svg viewBox="0 0 92 110" aria-label="Цоож"><path class="shackle" d="M24 50V32a22 22 0 0 1 44 0v18" fill="none" stroke="#12213F" stroke-width="9"/><rect class="body" x="10" y="48" width="72" height="56" rx="10" fill="#12213F"/><circle cx="46" cy="72" r="7" fill="#FDFDFB"/><rect x="43" y="74" width="6" height="16" rx="3" fill="#FDFDFB"/></svg>
+        <p class="amt">₮1.5 тэрбум</p><p class="lbl">Эскроу: түгжээтэй</p>
+      </div>
+      <div class="wallet" id="wallet"><p class="lbl">Хайгуулын компани</p><p class="bal" id="bal">₮0</p><p style="font-size:17px;color:var(--ink2)">данс</p></div>
+    </div>
+    <div id="token">
+      <svg viewBox="0 0 56 60" aria-label="Токен"><path d="M28 2L54 16V44L28 58L2 44V16Z" fill="#0A7A6E"/><path d="M18 30l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Баталгаажсан ажлын токен · XV-999001 · Үе шат 1</b><span>Бодит хөрөнгө (RWA): тусгай зөвшөөрөлд хийгдсэн, баталгаажсан ажил. Шилжүүлэх боломжгүй. Хувьцаа биш.</span></div>
+    </div>
+  </div>
+
+  <div class="ov" id="ovApp">
+    <h2>Одоо бодит апп дээр</h2>
+    <p>Хөрөнгө оруулагчийн дэлгэц → өрөмдлөг бүртгэнэ → лаборатори бүртгэнэ → геологич батална → шүүгч утсаараа «Зөвшөөрөх» дарна</p>
+  </div>
+
+  <div class="ov" id="ovReal">
+    <div class="cols">
+      <div class="col seq" style="--i:0"><h3>Бодитоор ажилладаг</h3><ul><li>EVM сүлжээн дээрх ухаалаг гэрээ, тесттэй</li><li>5 тусдаа түлхүүрийн гарын үсэг</li><li>Нөхцөл шалгах, зөрчлийг татгалзах</li><li>Гэрчилгээний хувилбарын түүх</li><li>Эскроугаас мөнгө шилжүүлэх</li><li>Баримтын хэшийг шалгах</li></ul></div>
+      <div class="col sim seq" style="--i:1"><h3>Загварчилсан</h3><ul><li>Бүх өгөгдөл: зохиомол зөвшөөрөл XV-999001</li><li>Лабораторийн систем: үүсгэсэн файл</li><li>Банкны шилжүүлэг: туршилтын mMNT токен</li><li>5 байгууллагын оронд тайзан дээр нэг хүн</li></ul></div>
+      <div class="col pil seq" style="--i:2"><h3>Туршилтад хэрэгтэй</h3><ul><li>Нэг хайгуулын компани, түүний өрөмдлөгийн гүйцэтгэгч</li><li>Нэг итгэмжлэгдсэн лаборатори</li><li>Хөрөнгө оруулагч эсвэл бие даасан геологич</li><li>Оролцогчдын хамтран ажиллуулах сүлжээ</li><li>Байгууллага бүрийн түлхүүрийн хадгалалт</li></ul></div>
+    </div>
+  </div>
+
+  <div class="ov" id="ovImpact">
+    <div class="cols">
+      <div class="col met seq" style="--i:0"><p class="w">Ажил дууссанаас мөнгө шилжих хүртэл</p><p class="n">Минут</p><p class="b">Өнөөдөр: 3–6 долоо хоног (бидний тооцоолол, туршилтаар хэмжинэ).</p></div>
+      <div class="col met seq" style="--i:1"><p class="w">Мөнгө өгөхөөс өмнө илэрсэн зөрүү</p><p class="n">3</p><p class="b">Өнөөдөр: мөнгө шилжсэний дараа илрэх эрсдэлтэй.</p></div>
+      <div class="col met seq" style="--i:2"><p class="w">Гараар тулгах баримт</p><p class="n">0</p><p class="b">Өнөөдөр: имэйл, Excel, PDF-ийг нэг бүрчлэн.</p></div>
+    </div>
+    <div class="two">
+      <div class="note seq" style="--i:3"><b>Нэг бүртгэл, олон хэрэглэгч</b><span>Өрөмдлөгийн компанийн нэхэмжлэх, дараагийн хөрөнгө оруулагч, банк.</span></div>
+      <div class="note seq" style="--i:4"><b>Дараагийн алхам</b><span>Баталгаажсан метр бүрээр төлөх. Ижил аргаар ачилт, тоног төхөөрөмжийн түрээс.</span></div>
+    </div>
+    <p id="ask" class="seq" style="--i:5">Хүсэлт: нэг бодит өрөмдлөгийн ажил дээр туршилт хийх түнш хайж байна.</p>
+  </div>
+
+  <div id="fx"></div>
+  <p id="caption"></p>
+  <div id="progress"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div id="pv">
+  <div class="top"><div><p id="pvStep"></p><p id="pvSlot"></p></div><p id="pvClock">0:00</p></div>
+  <p id="pvTitle"></p>
+  <p id="pvNotes"></p>
+  <p id="pvNext"></p>
+  <p id="pvKeys">→ / Space дараагийн · ← өмнөх · R дахин тоглуулах · T цагийг дахин эхлүүлэх. Энэ цонхноос үндсэн дэлгэцийг удирдаж болно.</p>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const COL = {navy:'#12213F', teal:'#0A7A6E', grey:'#8A94A3', red:'#B3261E', gold:'#E0A420', drill:'#C2570C', comp:'#1D5FBF', lab:'#6D3FB5'};
+const BC = '3 · ШИЙДЭЛ: БЛОКЧЭЙН';
+const USE = '4 · ХЭРЭГЛЭГЧ ЮУ ХАРАХ ВЭ';
+
+// ---- the narrative: one entry per click. ch = progress chapter, at = talk-track time, n = what to say ----
+const STEPS = [
+ {ch:1, at:'0:00–0:20', eb:'UBBW 2026 HACKATHON', t:'', c:'',
+  n:'Hi, we are Relemma.\nOne sentence: <b>before an investor pays for the next stage of drilling, we show them on one screen whether the work was really done.</b>'},
+ {ch:2, at:'0:20–1:10', eb:'1 · БИД ХААНА ОРЖ БАЙНА ВЭ', t:'Уул уурхайн аль шатанд?', c:'',
+  n:'A mine starts long before the mine. First a licence, then <b>exploration</b>: a rig drills holes, rock samples come up, a lab tests them. (Point at the moving picture.)\nExploration is paid in parts: <b>drill 3,000 metres, test every sample, then you get the next part.</b>\nWe sit exactly at the check in the middle. That check gets stuck for weeks.'},
+ {ch:3, at:'1:10–1:30', eb:'2 · АСУУДАЛ', t:'Ажлыг хэд хэдэн тал хийдэг', c:'Өрөмдлөгийн компани метрээ, лаборатори дээжээ, геологич баталгаагаа тус тусдаа бүртгэнэ.',
+  n:'The work is done by different companies: the driller counts metres, the lab tests samples, the geologist signs off. Each keeps their own files on their own computer.'},
+ {ch:3, at:'1:30–2:15', eb:'2 · АСУУДАЛ', t:'Өнөөдөр: бүх зүйл имэйлээр, тоонууд таарахгүй', c:'Хэн нэгэн гараар тулгана: 3–6 долоо хоног (тооцоолол). Энэ хооронд мөнгө хүлээж, өрмийн машин зогсоно.',
+  n:'All of it reaches the investor by email, Excel and PDF, and the numbers do not match: <b>3,050 m vs 2,870</b>, <b>450 samples vs 410 results</b>, two versions of a certificate.\nSomeone checks by hand for weeks (our estimate). Money waits, the rig stands idle. Or the investor pays for work that was never done.\n<b>That is the problem. Simple.</b>'},
+ {ch:4, at:'2:15–2:45', eb:BC, t:'Relemma: дунд нь суух блокчэйн бүртгэл', c:'Тал бүр өөрийн ажлыг нэг хамтын бүртгэлд бичнэ. Relemma тоонуудыг тулгаж, хөрөнгө оруулагчид энгийн жагсаалтаар харуулна.',
+  n:'Here is the solution. Relemma sits on the line between them, and <b>inside it is a blockchain.</b>\nWhy a blockchain? Four reasons. Let me show you each one.'},
+ {ch:4, at:'2:45–3:20', eb:BC + ' · 1/4', t:'Бүх тал яг ижил дэвтэр хардаг', c:'Нэг талд шинэ бүртгэл нэмэгдэхэд бусад бүх хуулбарт тэр даруй ижилхэн нэмэгдэнэ.',
+  n:'<b>One: one ledger, many identical copies.</b>\nWatch: the driller records 180 metres, and it appears on every computer at once. The lab adds a certificate, same thing.\nNo more "my file, your file". Everyone looks at the same truth.'},
+ {ch:4, at:'3:20–3:55', eb:BC + ' · 2/4', t:'Нэг тоог нууцаар өөрчилбөл гинж тасарна', c:'Блок бүр өмнөх блокийн хурууны хээг агуулна. Нэг тоо өөрчлөгдвөл хээ өөрчлөгдөж, бусад хуулбар шууд татгалзана.',
+  n:'<b>Two: nobody can quietly change the past.</b>\nEach block carries a fingerprint of the one before it. Someone changes 2,870 to 3,050: the fingerprint changes, the chain breaks, and every other copy says: <b>this does not match, rejected.</b>'},
+ {ch:4, at:'3:55–4:25', eb:BC + ' · 3/4', t:'Тал бүр зөвхөн өөрийн ажлыг бичнэ', c:'Байгууллага бүр өөрийн тоон түлхүүрээр гарын үсэг зурна. Метрийг өрөмдлөгийн компаниас өөр хэн ч бичиж чадахгүй.',
+  n:'<b>Three: every organisation has its own key.</b>\nThe driller\'s key can write metres. The lab\'s key can write certificates. The geologist\'s key signs the act.\nThe exploration company tries to write its own metres: <b>wrong key, rejected.</b> The one who did the work is the one who records it.'},
+ {ch:4, at:'4:25–5:05', eb:BC + ' · 4/4', t:'Дүрэм нь код: нөхцөл биелвэл мөнгө өөрөө шилжинэ', c:'Мөнгө эскроуд түгжээтэй. Бүх нөхцөл биелж, хөрөнгө оруулагч зөвшөөрөхөд ухаалаг гэрээ мөнгийг шилжүүлнэ.',
+  n:'<b>Four: the rules are code, a smart contract.</b>\nThe money sits locked. Each condition lights up when the signed records prove it. Investor approves, the lock opens, the money moves. Nobody can skip a rule.\nAnd the verified work becomes a token tied to the licence: <b>that is our real-world asset.</b>'},
+ {ch:5, at:'5:05–5:25', eb:USE, t:'Буруу бүртгэл нэвтрэхгүй', c:'Өрөмдөөгүй гүнээс дээж бүртгэх, ажил дуусаагүй байхад батлах оролдлогыг Relemma буцаана.',
+  n:'Back to our two computers. This is what the users see.\nCheating attempts bounce straight back.'},
+ {ch:5, at:'5:25–5:50', eb:USE, t:'Ажил бүртгэгдэх тусам ногоон болно', c:'Дутуу өрөмдлөгийн тайлан, лабораторийн гэрчилгээ, геологичийн баталгаа. Нөхцөл бүр өөрөө ногоон болно.',
+  n:'Real work goes in, and each condition on the investor\'s screen turns green by itself. Nobody reconciles anything by hand.'},
+ {ch:5, at:'5:50–6:15', eb:USE, t:'Хөрөнгө оруулагч «Зөвшөөрөх» дарна', c:'Таван ногоон тэмдэг. Нэг товч. Мөнгө компанид тэр даруй очно.',
+  n:'Five green ticks. One tap on Approve. Money goes to the company.\n<b>Weeks become minutes.</b>'},
+ {ch:6, at:'6:15–8:30', eb:'5 · АМЬД ДЕМО', t:'', c:'',
+  n:'"Now the same thing, live, in our working app." SWITCH TO THE APP.\n1. Investor desk: orange conditions, Approve disabled.\n2. Driller signs the 6 missing shift reports.\n3. Lab issues the B-06 certificate.\n4. Independent geologist signs the act.\n5. Show the QR: <b>a judge taps Approve on their phone.</b> No signal? Click it yourself.\nOpen the transaction on the block explorer: "this is on a public blockchain, right now."\nTransaction stuck over 20 s: switch to the local copy and say so.'},
+ {ch:7, at:'8:30–9:10', eb:'6 · ЮУ БОДИТ ВЭ', t:'Юу бодит, юу загварчилсан, туршилтад юу хэрэгтэй', c:'',
+  n:'Be plain. Real: contracts and tests, five separate keys, checks and refusals, escrow release, document verification.\nSimulated: the data, the lab system, the bank transfer (a test token), one person playing five companies.\n<b>Say which network the demo ran on.</b>\nA pilot needs one exploration company, its driller, one lab, one investor.'},
+ {ch:8, at:'9:10–10:00', eb:'7 · ҮР НӨЛӨӨ', t:'Долоо хоногоос минут руу', c:'',
+  n:'One number that matters: <b>time from work done to money paid.</b> Today weeks (our estimate, to be measured in a pilot). With Relemma, minutes.\nProblems caught before payment, not after. Nothing reconciled by hand.\n<b>Our ask: a partner for a pilot on one real drilling campaign.</b> Thank you.'},
+];
+
+// ---- engine ------------------------------------------------------------------
+let step = -1, timers = [], parts = [], live = false;
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const show = (sel, v) => $(sel).classList.toggle('show', !!v);
+const on = (sel, v, cls = 'on') => $(sel).classList.toggle(cls, !!v);
+const bump = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+function stagePos(el) { const r = el.getBoundingClientRect(), f = $('#fit').getBoundingClientRect(), s = f.width / 1600; return [(r.left + r.width / 2 - f.left) / s, (r.top + r.height / 2 - f.top) / s]; }
+
+function dot(pathSel, {color, dur = 1100, rev = false, raw = false, r = 7}) {
+  const path = $(pathSel), el = document.createElementNS('http://www.w3.org/2000/svg', raw ? 'rect' : 'circle');
+  if (raw) { el.setAttribute('width', 13); el.setAttribute('height', 13); el.setAttribute('rx', 2); } else el.setAttribute('r', r);
+  el.setAttribute('fill', color); $('#parts').appendChild(el);
+  parts.push({el, path, len: path.getTotalLength(), t0: performance.now(), dur, rev, raw, j: Math.random() * 6.28});
+}
+function stream(pathSel, opts, n = 8, every = 160, delay = 0) { for (let k = 0; k < n; k++) later(() => dot(pathSel, opts), delay + k * every); }
+function loop(pathSel, opts, every, delay = 0) { later(function tick() { dot(pathSel, opts); timers.push(setTimeout(tick, every)); }, delay); }
+function frame(now) {
+  parts = parts.filter(p => {
+    const t = (now - p.t0) / p.dur; if (t >= 1) { p.el.remove(); return false; }
+    const pt = p.path.getPointAtLength((p.rev ? 1 - t : t) * p.len);
+    if (p.raw) { const w = Math.sin(t * 14 + p.j) * 9; p.el.setAttribute('transform', `translate(${pt.x - 6},${pt.y - 6 + w}) rotate(${t * 300 + p.j * 40} 6 6)`); }
+    else { p.el.setAttribute('cx', pt.x); p.el.setAttribute('cy', pt.y); }
+    p.el.setAttribute('opacity', Math.min(1, t * 8, (1 - t) * 8));
+    return true;
+  });
+  requestAnimationFrame(frame);
+}
+function fly(from, to, label, color, dur = 800, delay = 0) {
+  const el = document.createElement('div'); el.className = 'pk'; el.textContent = label; el.style.background = color;
+  $('#fx').appendChild(el);
+  const tr = p => `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`;
+  el.animate([{transform: tr(from), opacity: 0}, {transform: tr(from), opacity: 1, offset: .1}, {transform: tr(to), opacity: 1, offset: .9}, {transform: tr(to), opacity: 0}],
+    {duration: dur, delay, easing: 'ease-in-out', fill: 'both'}).finished.then(() => el.remove()).catch(() => {});
+}
+const A = [480, 346], B = [680, 346], Cc = [920, 346], D = [1120, 346];
+
+// ---- laptops story -------------------------------------------------------------
+function exSet(head, lines) { $('#exh').textContent = head; $('#exl').innerHTML = lines.map(l => `<p class="${l.cls || ''}"><span>${l.t}</span>${l.tag ? `<b>${l.tag}</b>` : ''}</p>`).join(''); }
+function exType(head, lines) {
+  $('#exh').textContent = head; $('#exl').innerHTML = ''; let ms = 200;
+  lines.forEach(l => { const p = document.createElement('p'), s = document.createElement('span'); p.className = 'typing'; p.appendChild(s);
+    later(() => { $('#exl').appendChild(p); p.insertAdjacentHTML('beforeend', '<i id="cur"></i>'); }, ms);
+    [...l.t].forEach((ch, i) => later(() => { s.textContent += ch; }, ms + 30 + i * 34));
+    ms += 30 + l.t.length * 34 + 260; later(() => { const c = p.querySelector('#cur'); if (c) c.remove(); }, ms - 40); });
+}
+const WORK = [{t:'Өрөмдлөгийн тайлан · DH-06'}, {t:'Өрөмдсөн метр: 3,050 м'}, {t:'Илгээсэн дээж: 450'}, {t:'Гэрчилгээ: v1, v2'}];
+const CHEAT = k => [{t:'Дээж: өрөмдөөгүй гүнээс', cls: k > 0 ? 'no' : '', tag: k > 0 ? 'буцаасан' : ''}, {t:'Батлах: ажил дуусаагүй', cls: k > 1 ? 'no' : '', tag: k > 1 ? 'буцаасан' : ''}];
+const FIX = k => [{t:'6 өрөмдлөгийн тайлан', cls: k > 0 ? 'ok' : '', tag: k > 0 ? 'бүртгэсэн' : ''}, {t:'B-06 гэрчилгээ', cls: k > 1 ? 'ok' : '', tag: k > 1 ? 'бүртгэсэн' : ''}, {t:'Геологичийн баталгаа', cls: k > 2 ? 'ok' : '', tag: k > 2 ? 'баталсан' : ''}];
+function desk(k) {
+  const rows = [[k >= 1 ? '3,050 / 3,000 м' : '2,870 / 3,000 м', k >= 1], ['450 / 450', true], [k >= 2 ? '450 / 450' : '410 / 450', k >= 2], [k >= 2 ? '6 / 6' : '5 / 6', k >= 2], [k >= 3 ? 'Тийм' : 'Үгүй', k >= 3]];
+  rows.forEach(([v, ok], i) => { const r = $('#c' + i), val = r.querySelector('.val');
+    if (val.textContent !== v) { if (val.textContent && live) bump(r, 'flash'); val.textContent = v; }
+    r.classList.toggle('ok', ok); r.querySelector('.ic').textContent = ok ? '✓' : '!'; });
+  const st = k < 3 ? ['Зөрүүтэй', 'st-a'] : k < 4 ? ['Мөнгө өгөхөд бэлэн', 'st-t'] : ['Мөнгө шилжсэн', 'st-n'];
+  $('#status').textContent = st[0]; $('#status').className = st[1];
+  on('#btn', k === 3); on('#btn', k >= 4, 'done'); $('#btn').textContent = k >= 4 ? 'Зөвшөөрсөн' : 'Зөвшөөрөх';
+  $('#why').textContent = ['4 нөхцөл дутуу', '3 нөхцөл дутуу', '1 нөхцөл дутуу', 'Бүх нөхцөл биелсэн', '₮1,500,000,000 шилжсэн'][k];
+  on('#lapI', k >= 3, 'glow');
+}
+function nstate(txt, cls) { $('#nstate').textContent = txt; $('#nstate').className = cls || ''; }
+const money = () => $('#exl').insertAdjacentHTML('beforeend', '<p class="money">+ ₮1,500,000,000</p>');
+
+function story(s) {     // 0 empty, 1 typing, 2 email mess, 3 Relemma, 4 refusals, 5 fixes, 6+ approved
+  const through = s >= 3;
+  on('#wDirect', s === 2); on('#wIn', through); on('#wOut', through);
+  on('#wIn', s >= 5, 'clean'); on('#wOut', s >= 5, 'clean');
+  on('#node', through); on('#node', s >= 3 && s <= 5, 'busy'); on('#stages', through);
+  on('#keys', s === 1 || s === 4 || s === 5);
+  show('#idle', s <= 1); show('#mis', s === 2); show('#desk', through);
+  on('#lapE', s >= 6, 'glow');
+  if (s === 0) exSet('', []);
+  if (s === 1) live ? exType('ӨНӨӨДРИЙН АЖИЛ', WORK) : exSet('ӨНӨӨДРИЙН АЖИЛ', WORK);
+  if (s === 2 || s === 3) exSet('ӨНӨӨДРИЙН АЖИЛ', WORK);
+  if (s === 2 && live) loop('#wDirect', {color: COL.grey, raw: true, dur: 2600}, 230, 900);
+  if (s === 3) {
+    desk(0); nstate(live ? 'Шалгаж байна…' : '2 зөрүү олдлоо', live ? '' : 'a');
+    if (live) { loop('#wIn', {color: COL.grey, raw: true, dur: 1200}, 260, 900); loop('#wOut', {color: COL.teal, dur: 1100}, 260, 2100); later(() => nstate('2 зөрүү олдлоо', 'a'), 2400); }
+  }
+  if (s === 4) {
+    desk(0); exSet('БУРУУ ОРОЛДЛОГО', CHEAT(live ? 0 : 2));
+    if (live) { nstate('2 зөрүү олдлоо', 'a');
+      [0, 1].forEach(k => { const d = 500 + k * 1700;
+        fly(A, B, k ? 'эрт батлах' : 'өрөмдөөгүй гүнээс дээж', COL.navy, 800, d);
+        later(() => { bump($('#node'), 'shake'); nstate('Буцаалаа', 'r'); }, d + 780);
+        fly(B, A, 'буцаасан', COL.red, 750, d + 820);
+        later(() => exSet('БУРУУ ОРОЛДЛОГО', CHEAT(k + 1)), d + 1500); }); }
+    else nstate('Буцаалаа', 'r');
+  }
+  if (s === 5) {
+    desk(live ? 0 : 3); exSet('ЖИНХЭНЭ АЖИЛ', FIX(live ? 0 : 3)); nstate(live ? 'Дахин шалгаж байна…' : 'Бүгд таарлаа', live ? '' : 't');
+    if (live) { ['6 өрөмдлөгийн тайлан', 'B-06 гэрчилгээ', 'геологичийн баталгаа'].forEach((lb, k) => { const d = 400 + k * 1300;
+        later(() => exSet('ЖИНХЭНЭ АЖИЛ', FIX(k + 1)), d); fly(A, B, lb, COL.navy, 750, d + 100);
+        stream('#wOut', {color: COL.teal}, 5, 110, d + 800); later(() => desk(k + 1), d + 1500); });
+      loop('#wIn', {color: COL.teal, dur: 1100}, 300, 300); later(() => nstate('Бүгд таарлаа', 't'), 4500); }
+  }
+  if (s >= 6) {
+    exSet('ЖИНХЭНЭ АЖИЛ', FIX(3)); nstate('Ажил батлагдлаа', 't');
+    if (s === 6 && live) { desk(3); const b = stagePos($('#btn')), t = $('#tap'), r = $('#rip'), tr = p => `translate(${p[0]}px,${p[1]}px)`;
+      t.animate([{transform: tr([b[0] + 120, b[1] + 170]), opacity: 0}, {transform: tr(b), opacity: 1, offset: .7}, {transform: tr(b) + ' scale(.8)', opacity: 1, offset: .85}, {transform: tr(b), opacity: 0}], {duration: 1400, easing: 'ease-out'});
+      later(() => { $('#btn').classList.add('press'); r.animate([{transform: tr(b) + ' scale(.6)', opacity: 1}, {transform: tr(b) + ' scale(4)', opacity: 0}], {duration: 700}); }, 1050);
+      later(() => { $('#btn').classList.remove('press'); desk(4); }, 1250);
+      fly(D, Cc, '₮1.5 тэрбум', COL.teal, 800, 1500); fly(B, A, '₮1.5 тэрбум', COL.teal, 800, 2350);
+      stream('#wOut', {color: COL.gold, rev: true, r: 8}, 10, 110, 1450); stream('#wIn', {color: COL.gold, rev: true, r: 8}, 10, 110, 2300);
+      later(money, 3200);
+    } else { desk(4); money(); }
+  }
+}
+
+// ---- blockchain 1: one ledger, identical copies ----------------------------------
+const LEDGER = [{t:'Тусгай зөвшөөрөл', c:COL.comp}, {t:'Өрөмдлөг 2,870 м', c:COL.drill}, {t:'Дээж 450 ш', c:COL.comp}, {t:'Өрөмдлөг +180 м', c:COL.drill, src:0}, {t:'Гэрчилгээ B-06', c:COL.lab, src:1}];
+const blkHtml = (k, isNew) => `<div class="blk${isNew ? ' new' : ''}" style="--c:${LEDGER[k].c}"><b>#${k + 1}</b><span>${LEDGER[k].t}</span></div>`;
+function bLedger() {
+  const cols = $$('#ovLedger .chain');
+  cols.forEach(c => c.innerHTML = [0, 1, 2].concat(live ? [] : [3, 4]).map(k => blkHtml(k)).join(''));
+  if (!live) return;
+  [[3, 900], [4, 3300]].forEach(([k, d]) => { const src = LEDGER[k].src, others = [0, 1, 2, 3].filter(i => i !== src);
+    later(() => cols[src].insertAdjacentHTML('beforeend', blkHtml(k, true)), d);
+    later(() => { const a = stagePos(cols[src].lastElementChild); others.forEach(i => fly(a, [stagePos(cols[i])[0], a[1]], '#' + (k + 1) + ' ' + LEDGER[k].t, LEDGER[k].c, 900)); }, d + 600);
+    later(() => others.forEach(i => cols[i].insertAdjacentHTML('beforeend', blkHtml(k, true))), d + 1450); });
+}
+
+// ---- blockchain 2: one changed number breaks the chain ----------------------------
+function bTamper() {
+  const set = bad => {
+    $('#t2 .v').innerHTML = bad ? '<s>2,870</s>3,050 м' : 'Өрөмдлөг 2,870 м';
+    on('#t2', bad, 'bad'); $('#h2 em').textContent = bad ? 'e90b' : '7c21'; on('#h2', bad, 'bad');
+    on('#p3', bad, 'bad'); on('#k2', bad, 'bad'); on('#k3', bad, 'bad'); on('#t3', bad, 'stale'); on('#t4', bad, 'stale');
+    ['Өрөмдлөгийн компанийн хуулбар', 'Лабораторийн хуулбар', 'Хөрөнгө оруулагчийн хуулбар'].forEach((w, i) => { on('#q' + i, bad, 'bad'); $('#q' + i + ' span').textContent = `${w}: ${bad ? 'татгалзав' : 'ижил'}`; });
+  };
+  if (!live) return set(true);
+  set(false);
+  later(() => fly([140, 120], stagePos($('#t2 .v')), '✎ нууцаар засах', COL.red, 1000), 500);
+  later(() => { $('#t2 .v').innerHTML = '<s>2,870</s>3,050 м'; on('#t2', true, 'bad'); }, 1450);
+  later(() => { $('#h2 em').textContent = 'e90b'; on('#h2', true, 'bad'); }, 2100);
+  later(() => { on('#p3', true, 'bad'); on('#k2', true, 'bad'); }, 2800);
+  later(() => { on('#k3', true, 'bad'); on('#t3', true, 'stale'); on('#t4', true, 'stale'); }, 3300);
+  ['Өрөмдлөгийн компанийн хуулбар', 'Лабораторийн хуулбар', 'Хөрөнгө оруулагчийн хуулбар'].forEach((w, i) => later(() => { on('#q' + i, true, 'bad'); $('#q' + i + ' span').textContent = `${w}: татгалзав`; }, 3900 + i * 350));
+}
+
+// ---- blockchain 3: keys decide who may write what --------------------------------
+function bSign() {
+  const rows = $$('#ovSign .srow');
+  rows.forEach(r => { const rec = r.querySelector('.rec'); rec.getAnimations().forEach(a => a.cancel()); rec.style.opacity = live ? 1 : .35; });
+  if (!live) { rows.forEach(r => r.querySelector('.res').classList.add('on')); return; }
+  rows.forEach(r => r.querySelector('.res').classList.remove('on'));
+  rows.forEach((r, i) => { const rec = r.querySelector('.rec'), res = r.querySelector('.res'), bad = res.classList.contains('no'), d = 500 + i * 1350;
+    later(() => { const x = 600 - rec.offsetWidth + 30;
+      const frames = bad ? [{transform: 'translateX(0)'}, {transform: `translateX(${x}px)`, offset: .55}, {transform: 'translateX(0)'}] : [{transform: 'translateX(0)', opacity: 1}, {transform: `translateX(${x}px)`, opacity: 1, offset: .8}, {transform: `translateX(${x + 40}px)`, opacity: 0}];
+      rec.animate(frames, {duration: bad ? 1300 : 1000, easing: 'ease-in-out', fill: 'forwards'}); }, d);
+    later(() => { bump($('#ovSign .gate'), bad ? 'nop' : 'okp'); res.classList.add('on'); }, d + (bad ? 720 : 820)); });
+}
+// tiny helper: on(element, v) for elements
+function onEl(el, v, cls = 'on') { el.classList.toggle(cls, !!v); }
+
+// ---- blockchain 4: the smart contract unlocks the money --------------------------
+function bContract() {
+  const lines = $$('#ovContract .ln'), vault = $('#vault'), bal = $('#bal');
+  const final = v => { lines.forEach(l => onEl(l, v)); onEl(vault, v, 'open'); onEl($('#wallet'), v, 'full'); on('#token', v);
+    vault.querySelector('.lbl').textContent = v ? 'Эскроу: нээгдсэн' : 'Эскроу: түгжээтэй'; bal.textContent = v ? '₮1,500,000,000' : '₮0'; };
+  if (!live) return final(true);
+  final(false);
+  lines.forEach((l, i) => later(() => onEl(l, true), 600 + i * 520));
+  later(() => { onEl(vault, true, 'open'); vault.querySelector('.lbl').textContent = 'Эскроу: нээгдсэн'; }, 3900);
+  for (let k = 0; k < 9; k++) later(() => fly(stagePos(vault), stagePos($('#wallet')), '₮', COL.gold, 700), 4200 + k * 120);
+  later(() => { const t0 = Date.now(); (function tick() { const f = Math.min(1, (Date.now() - t0) / 1300);
+      bal.textContent = '₮' + Math.round(1500000000 * f * f * (3 - 2 * f)).toLocaleString('en-US'); if (f < 1) later(tick, 30); else onEl($('#wallet'), true, 'full'); })(); }, 4500);
+  later(() => on('#token', true), 6100);
+}
+
+// ---- one click = one step ---------------------------------------------------------
+const BSTEPS = {5: bLedger, 6: bTamper, 7: bSign, 8: bContract};
+function apply(n) {
+  const chain = n >= 5 && n <= 8;
+  on('#stage', n <= 1 || chain || n >= 12, 'dim'); on('#stage', n <= 1 || chain || n >= 13, 'gone');
+  show('#ovTitle', n === 0); show('#ovWhere', n === 1);
+  show('#ovLedger', n === 5); show('#ovTamper', n === 6); show('#ovSign', n === 7); show('#ovContract', n === 8);
+  show('#ovApp', n === 12); show('#ovReal', n === 13); show('#ovImpact', n === 14);
+  const s = n >= 2 && n <= 4 ? n - 1 : chain ? 3 : n >= 9 && n <= 11 ? n - 5 : n >= 12 ? 6 : 0;
+  const wasLive = live; if (chain) live = false; story(s); live = wasLive;
+  if (BSTEPS[n]) BSTEPS[n]();
+}
+
+let pw = null;
+const tell = () => { if (pw && !pw.closed) pw.postMessage({step}, '*'); };
+function go(n, forward) {
+  n = Math.max(0, Math.min(STEPS.length - 1, n));
+  if (n === step) return;
+  timers.forEach(clearTimeout); timers = []; parts.forEach(p => p.el.remove()); parts = [];
+  $('#packets').innerHTML = ''; $('#fx').innerHTML = ''; $('#btn').classList.remove('press');
+  const s = STEPS[n]; step = n; history.replaceState(null, '', '#' + n);
+  $('#eyebrow').textContent = s.eb;
+  [['#title', s.t], ['#caption', s.c]].forEach(([id, txt]) => { $(id).textContent = txt; bump($(id), 'swap'); });
+  $$('#progress i').forEach((el, i) => el.classList.toggle('on', i < s.ch));
+  $('#hint').style.opacity = n === 0 ? 1 : 0;
+  live = !!forward; apply(n); live = false;
+  tell();
+}
+const replay = () => { const n = step; step = -1; go(n, true); };
+function keys(e, act) {
+  const k = e.key;
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); act('next'); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); act('prev'); }
+  else if (k === 'Home') act('home'); else if (k === 'End') act('end');
+  else if (k.toLowerCase() === 'r') act('replay');
+  else if (k.toLowerCase() === 'f') act('full');
+  else if (k.toLowerCase() === 'p') act('presenter');
+  else if (k.toLowerCase() === 't') act('timer');
+}
+function act(a) {
+  if (a === 'next') go(step + 1, true); else if (a === 'prev') go(step - 1, false);
+  else if (a === 'home') go(0, false); else if (a === 'end') go(STEPS.length - 1, false);
+  else if (a === 'replay') replay();
+  else if (a === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (a === 'presenter') { pw = window.open(location.href.split('#')[0].split('?')[0] + '?presenter', 'relemma-presenter', 'width=1000,height=760'); setTimeout(tell, 600); setTimeout(tell, 1500); }
+}
+
+function presenter() {
+  document.body.classList.add('presenter');
+  let t0 = null;
+  const render = n => { const s = STEPS[n], nx = STEPS[n + 1];
+    $('#pvStep').textContent = `АЛХАМ ${n + 1} / ${STEPS.length}`;
+    $('#pvSlot').textContent = s.at;
+    $('#pvTitle').textContent = s.t || s.eb;
+    $('#pvNotes').innerHTML = s.n;
+    $('#pvNext').textContent = nx ? 'Дараагийнх: ' + (nx.t || nx.eb) : 'Төгсгөл';
+    if (n > 0 && t0 === null) t0 = Date.now(); };
+  const send = a => window.opener && window.opener.postMessage({act: a}, '*');
+  addEventListener('message', e => { if (typeof e.data?.step === 'number') render(e.data.step); });
+  addEventListener('keydown', e => keys(e, a => { if (a === 'timer') t0 = Date.now(); else send(a); }));
+  setInterval(() => { const sec = t0 ? Math.floor((Date.now() - t0) / 1000) : 0, el = $('#pvClock');
+    el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; el.classList.toggle('late', sec > 600); }, 500);
+  render(0);
+  if (!window.opener) $('#pvNext').textContent = 'Үндсэн дэлгэц дээр P товч дарж энэ цонхыг нээнэ үү.';
+}
+
+if (location.search.includes('presenter')) presenter();
+else {
+  requestAnimationFrame(frame);
+  const fit = () => { const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    $('#fit').style.transform = `translate(${(innerWidth - 1600 * s) / 2}px,${(innerHeight - 900 * s) / 2}px) scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => keys(e, act));
+  addEventListener('message', e => { if (e.data?.act) act(e.data.act); });
+  addEventListener('click', e => e.clientX < innerWidth * 0.25 ? go(step - 1, false) : go(step + 1, true));
+  go(parseInt(location.hash.slice(1)) || 0, location.hash.includes('play'));
+}
+</script>
+</body>
+</html>
