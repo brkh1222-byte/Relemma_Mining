@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "contracts:test": "cd contracts && forge test -vvv",
-    "chain:local": "anvil",
+    "chain:local": "PATH=$PATH:$HOME/.foundry/bin anvil",
     "demo:reset": "PATH=$PATH:$HOME/.foundry/bin tsx scripts/reset.ts",
     "dev": "pnpm --filter web dev",
     "abi": "tsx scripts/abi.ts",
