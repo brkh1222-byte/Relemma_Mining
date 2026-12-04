@@ -11,10 +11,11 @@ export async function runAttempt(id: string) {
   const d = loadDeployment();
   const act = loadManifest().items.find((i) => i.id === "acceptance")!;
   const revision = await publicClient.readContract({ address: d.ledger, abi: ledgerAbi, functionName: "revision" });
+  const holes = (await publicClient.readContract({ address: d.ledger, abi: ledgerAbi, functionName: "getHoles" })) as readonly { signedCm: number }[];
   try {
     await publicClient.simulateContract({
       account: roleAccount(a.role), address: d.ledger, abi: ledgerAbi,
-      functionName: a.fn as never, args: a.args({ accept: act.docHash, revision }) as never,
+      functionName: a.fn as never, args: a.args({ accept: act.docHash, revision, signed: holes.map((h) => h.signedCm) }) as never,
     });
     return { refused: false, expected: a.expect, contract: d.ledger };
   } catch (e) {

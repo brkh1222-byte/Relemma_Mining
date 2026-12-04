@@ -3,10 +3,12 @@
   "private": true,
   "scripts": {
     "contracts:test": "cd contracts && forge test -vvv",
-    "chain:local": "anvil",
-    "demo:reset": "tsx scripts/reset.ts",
+    "chain:local": "PATH=$PATH:$HOME/.foundry/bin anvil",
+    "demo:reset": "PATH=$PATH:$HOME/.foundry/bin tsx scripts/reset.ts",
     "dev": "pnpm --filter web dev",
-    "abi": "tsx scripts/abi.ts"
+    "abi": "tsx scripts/abi.ts",
+    "demo:ready": "pnpm demo:reset && tsx scripts/ready.ts",
+    "demo:input": "pnpm demo:reset && tsx scripts/ready.ts input"
   },
   "devDependencies": {
     "@openzeppelin/merkle-tree": "^1.0.8",

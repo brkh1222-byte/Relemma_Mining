@@ -14,7 +14,7 @@ export const ATTEMPT_UI: Record<string, { label: string; message: string }> = {
   },
   "dispatch-undrilled": {
     label: "Өрөмдөөгүй гүнээс дээж илгээх",
-    message: "Гүйцэтгэгчийн баталгаажуулсан гүнээс (330 м) цааших дээжийг бүртгэхгүй.",
+    message: "Гүйцэтгэгчийн баталгаажуулсан гүнээс цааших дээжийг бүртгэхгүй.",
   },
   "double-report": {
     label: "Нэг интервалыг хоёр удаа тайлагнах",

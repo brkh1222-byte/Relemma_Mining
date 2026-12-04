@@ -1,5 +1,7 @@
 /** Every custom error of the ledger contract, as one Mongolian sentence. */
 export const ERROR_MN: Record<string, string> = {
+  NothingNew: "Шинэ метр алга: энэ файлын бүх метр аль хэдийн бүртгэгдсэн.",
+  BadFile: "Файлыг уншиж чадсангүй. Hole, From, To баганатай Excel эсвэл CSV оруулна уу.",
   NotRole: "Энэ үйлдлийг хийх эрх таны үүрэгт байхгүй.",
   NotContiguous: "Энэ интервал аль хэдийн бүртгэгдсэн эсвэл завсар үлдсэн. Метрийг давхар тоолохгүй.",
   SamplesBeyondSignedDepth: "Гүйцэтгэгчийн баталгаажуулсан гүнээс цааших дээжийг бүртгэхгүй.",

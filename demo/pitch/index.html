@@ -244,6 +244,9 @@ p,h1,h2,h3{margin:0}
 #ovApp{top:250px;text-align:center}
 #ovApp h2{font-size:76px;font-weight:700}
 #ovApp p{font-size:26px;color:var(--ink2);margin-top:30px;line-height:1.5}
+#ovApp .demo-link{display:inline-block;margin-top:44px;padding:22px 46px;border-radius:16px;background:var(--teal,#0f766e);color:#fff;font-size:32px;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(15,118,110,.35)}
+#ovApp .demo-link:hover{filter:brightness(1.1)}
+#ovApp .demo-url{display:block;margin-top:14px;font-size:20px;color:var(--ink2);font-family:ui-monospace,Menlo,monospace}
 .cols{display:flex;gap:24px}
 .col{flex:1;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--teal);border-radius:18px;padding:26px 28px}
 .col h3{font-size:28px;margin-bottom:10px}
@@ -425,13 +428,15 @@ body.presenter #pv{display:block}
 
   <div class="ov" id="ovApp">
     <h2>Одоо бодит апп дээр</h2>
-    <p>Хөрөнгө оруулагчийн дэлгэц → өрөмдлөг бүртгэнэ → лаборатори бүртгэнэ → геологич батална → шүүгч утсаараа «Зөвшөөрөх» дарна</p>
+    <p>Шарын голын бодит өрөмдлөгийн өгөгдлийг оруулна → ухаалаг гэрээ шалгаж <b>батална</b> → хөрөнгө оруулагч <b>баталгаажуулна</b></p>
+    <a class="demo-link" href="http://localhost:3000/input" target="_blank" rel="noopener">Демо нээх →</a>
+    <span class="demo-url">localhost:3000/input</span>
   </div>
 
   <div class="ov" id="ovReal">
     <div class="cols">
       <div class="col seq" style="--i:0"><h3>Бодитоор ажилладаг</h3><ul><li>EVM сүлжээн дээрх ухаалаг гэрээ, тесттэй</li><li>5 тусдаа түлхүүрийн гарын үсэг</li><li>Нөхцөл шалгах, зөрчлийг татгалзах</li><li>Гэрчилгээний хувилбарын түүх</li><li>Эскроугаас мөнгө шилжүүлэх</li><li>Баримтын хэшийг шалгах</li></ul></div>
-      <div class="col sim seq" style="--i:1"><h3>Загварчилсан</h3><ul><li>Бүх өгөгдөл: зохиомол зөвшөөрөл XV-999001</li><li>Лабораторийн систем: үүсгэсэн файл</li><li>Банкны шилжүүлэг: туршилтын mMNT токен</li><li>5 байгууллагын оронд тайзан дээр нэг хүн</li></ul></div>
+      <div class="col sim seq" style="--i:1"><h3>Загварчилсан</h3><ul><li>Өрөмдлөг, шинжилгээ: Шарын голын бодит өгөгдөл; зөвшөөрөл, байгууллагын нэр зохиомол</li><li>Лабораторийн систем: үүсгэсэн файл</li><li>Банкны шилжүүлэг: туршилтын mMNT токен</li><li>5 байгууллагын оронд тайзан дээр нэг хүн</li></ul></div>
       <div class="col pil seq" style="--i:2"><h3>Туршилтад хэрэгтэй</h3><ul><li>Нэг хайгуулын компани, түүний өрөмдлөгийн гүйцэтгэгч</li><li>Нэг итгэмжлэгдсэн лаборатори</li><li>Хөрөнгө оруулагч эсвэл бие даасан геологич</li><li>Оролцогчдын хамтран ажиллуулах сүлжээ</li><li>Байгууллага бүрийн түлхүүрийн хадгалалт</li></ul></div>
     </div>
   </div>
@@ -496,7 +501,7 @@ const STEPS = [
  {ch:5, at:'5:50–6:15', eb:USE, t:'Хөрөнгө оруулагч «Зөвшөөрөх» дарна', c:'Таван ногоон тэмдэг. Нэг товч. Мөнгө компанид тэр даруй очно.',
   n:'Five green ticks. One tap on Approve. Money goes to the company.\n<b>Weeks become minutes.</b>'},
  {ch:6, at:'6:15–8:30', eb:'5 · АМЬД ДЕМО', t:'', c:'',
-  n:'"Now the same thing, live, in our working app." SWITCH TO THE APP.\n1. Investor desk: orange conditions, Approve disabled.\n2. Driller signs the 6 missing shift reports.\n3. Lab issues the B-06 certificate.\n4. Independent geologist signs the act.\n5. Show the QR: <b>a judge taps Approve on their phone.</b> No signal? Click it yourself.\nOpen the transaction on the block explorer: "this is on a public blockchain, right now."\nTransaction stuck over 20 s: switch to the local copy and say so.'},
+  n:'"Now the same thing, live, with real drilling data from Sharyn Gol." Click <b>Демо нээх</b>.\n(Before the pitch: run <b>pnpm demo:input</b>. Lab results and the other material are already on the ledger.)\n1. Drop the drill log (.xlsx or .csv). The table compares each hole with the chain and highlights the <b>new metres</b>; the total crosses the requirement.\n2. Press <b>Гарын үсэг зурж блокчэйнд бүртгэх</b>. The driller signs; the contract checks; <b>БАТЛАГДЛАА</b>.\n3. Press <b>Хөрөнгө оруулагч</b> → Approve → <b>Баталгаажуулах</b>. ₮1.5 billion moves from escrow to the company.\nOptional decline: role «Хайгуулын компанийн геологич» → workspace → «Өрөмдсөн метрийг өөрөө бүртгэх»: the contract refuses.\nThis runs on a local chain: say so.'},
  {ch:7, at:'8:30–9:10', eb:'6 · ЮУ БОДИТ ВЭ', t:'Юу бодит, юу загварчилсан, туршилтад юу хэрэгтэй', c:'',
   n:'Be plain. Real: contracts and tests, five separate keys, checks and refusals, escrow release, document verification.\nSimulated: the data, the lab system, the bank transfer (a test token), one person playing five companies.\n<b>Say which network the demo ran on.</b>\nA pilot needs one exploration company, its driller, one lab, one investor.'},
  {ch:8, at:'9:10–10:00', eb:'7 · ҮР НӨЛӨӨ', t:'Долоо хоногоос минут руу', c:'',
@@ -681,7 +686,7 @@ function apply(n) {
   show('#ovLedger', n === 5); show('#ovTamper', n === 6); show('#ovSign', n === 7); show('#ovContract', n === 8);
   show('#ovApp', n === 12); show('#ovReal', n === 13); show('#ovImpact', n === 14);
   const s = n >= 2 && n <= 4 ? n - 1 : chain ? 3 : n >= 9 && n <= 11 ? n - 5 : n >= 12 ? 6 : 0;
-  const wasLive = live; if (chain) live = false; story(s); live = wasLive;
+  const wasLive = live; if (chain || n >= 12) live = false; // no story animation behind an overlay story(s); live = wasLive;
   if (BSTEPS[n]) BSTEPS[n]();
 }
 
@@ -746,7 +751,7 @@ else {
   addEventListener('resize', fit); fit();
   addEventListener('keydown', e => keys(e, act));
   addEventListener('message', e => { if (e.data?.act) act(e.data.act); });
-  addEventListener('click', e => e.clientX < innerWidth * 0.25 ? go(step - 1, false) : go(step + 1, true));
+  addEventListener('click', e => e.target.closest('a') ? null : e.clientX < innerWidth * 0.25 ? go(step - 1, false) : go(step + 1, true));
   go(parseInt(location.hash.slice(1)) || 0, location.hash.includes('play'));
 }
 </script>

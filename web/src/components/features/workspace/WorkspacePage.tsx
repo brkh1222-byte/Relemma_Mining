@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { ChecklistPanel } from "@/components/features/desk/ChecklistPanel";
 import { AttemptsPanel } from "@/components/features/attempts/AttemptsPanel";
@@ -8,6 +9,7 @@ import { useRole } from "@/hooks/useRole";
 import { useSummary } from "@/hooks/useSummary";
 import { canAccept, cards, isRecorded } from "@/lib/inbox";
 import { ROLE_LABEL, mn } from "@/lib/mn";
+import { mnInput } from "@/lib/mn-input";
 import { ItemCard } from "./ItemCard";
 import { RecordedList } from "./RecordedList";
 
@@ -25,6 +27,11 @@ export function WorkspacePage() {
   return (
     <div className="space-y-5">
       <h1 className="text-3xl font-bold text-[#0f2342]">{mn.workspaceOf(ROLE_LABEL[role])}</h1>
+      {role === "contractor" && (
+        <Link href="/input" className="block rounded-xl border-2 border-orange-500 bg-orange-50 px-5 py-4 text-xl font-semibold text-orange-900 hover:bg-orange-100">
+          ⛏ {mnInput.title} →
+        </Link>
+      )}
       {role === "qp" && waiting.length > 0 && <ChecklistPanel s={s} onVersions={() => {}} open={open} setOpen={setOpen} />}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">{mn.waiting}</h2>
