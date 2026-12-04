@@ -1,23 +1,23 @@
-import { HOLES } from "./dataset.js";
+import { HOLES, LIVE_SHIFTS } from "./dataset.js";
 import { csv, emit } from "./files.js";
 import { int, rng } from "./rng.js";
 import type { ManifestItem } from "./types.js";
 
 const DRILLERS = ["B. Munkh", "T. Enkh", "G. Bat", "S. Dorj"];
-const START = Date.UTC(2026, 5, 1);
-const HOLE_START_DAY = [0, 20, 40, 60, 80, 100];
+const START = Date.UTC(2020, 5, 1);
+const HOLE_START_DAY = [0, 8, 16, 24, 32, 40];
 
 function ymd(day: number) {
   const d = new Date(START + day * 86400000);
   return { iso: d.toISOString().slice(0, 10), num: Number(d.toISOString().slice(0, 10).replaceAll("-", "")) };
 }
 
-/** Shift lengths in cm for one hole: 24-36 m each, last one takes the remainder. */
+/** Shift lengths in cm for one hole: 8-14 m each, last one takes the remainder. */
 function lengths(r: () => number, total: number) {
   const out: number[] = [];
   let left = total;
   while (left > 0) {
-    const len = Math.min(left, int(r, 24, 36) * 100);
+    const len = Math.min(left, int(r, 8, 14) * 100);
     out.push(len);
     left -= len;
   }
@@ -29,11 +29,11 @@ export function genShifts(): ManifestItem[] {
   const items: ManifestItem[] = [];
   HOLES.forEach((h, holeId) => {
     const seeded = lengths(r, h.startCm);
-    const all = holeId === 5 ? [...seeded, ...Array(6).fill(3000)] : seeded;
+    const all = holeId === HOLES.length - 1 ? [...seeded, ...LIVE_SHIFTS] : seeded;
     let from = 0;
     all.forEach((len, i) => {
       const to = from + len;
-      const live = holeId === 5 && i >= seeded.length;
+      const live = holeId === HOLES.length - 1 && i >= seeded.length;
       const { iso, num } = ymd(HOLE_START_DAY[holeId] + Math.floor(i / 2));
       const shiftNo = (i % 2) + 1;
       const no = String(i + 1).padStart(4, "0");
